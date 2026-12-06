@@ -138,3 +138,18 @@ LOGGING = {
 HTTP_USER_AGENT = env.str(
     "HTTP_USER_AGENT", default="spotter-fuel-route/1.0 (alihassan.dev00@gmail.com)"
 )
+
+ROUTING = {
+    # auto: OpenRouteService when ORS_API_KEY is set, otherwise the keyless OSRM demo.
+    "PROVIDER": env.str("ROUTING_PROVIDER", default="auto"),
+    "ORS_API_KEY": env.str("ORS_API_KEY", default=""),
+    "ORS_BASE_URL": env.str("ORS_BASE_URL", default="https://api.heigit.org/openrouteservice"),
+    "ORS_AVOID_BORDERS": env.bool("ORS_AVOID_BORDERS", default=True),
+    "OSRM_BASE_URL": env.str("OSRM_BASE_URL", default="https://router.project-osrm.org"),
+    "SNAP_RADIUS_METERS": env.int("SNAP_RADIUS_METERS", default=10_000),
+    "CONNECT_TIMEOUT_SECONDS": env.float("HTTP_CONNECT_TIMEOUT_SECONDS", default=3.0),
+    "READ_TIMEOUT_SECONDS": env.float("HTTP_READ_TIMEOUT_SECONDS", default=10.0),
+    # Our own ceiling, below the ORS free tier (40 a minute, 2,000 a day).
+    "BUDGET_PER_MINUTE": env.int("ORS_BUDGET_PER_MINUTE", default=35),
+    "BUDGET_PER_DAY": env.int("ORS_BUDGET_PER_DAY", default=1900),
+}
