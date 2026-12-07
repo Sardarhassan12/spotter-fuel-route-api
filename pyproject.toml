@@ -95,6 +95,7 @@ source = ["engine", "providers", "apps", "common", "config"]
 omit = ["*/migrations/*", "config/wsgi.py", "config/settings/prod.py", "config/settings/dev.py"]
 
 [tool.coverage.report]
+fail_under = 90
 show_missing = true
 skip_covered = true
 exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError", "\\.\\.\\."]
