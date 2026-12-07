@@ -1,0 +1,16 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="{% static 'planner/map.css' %}" nonce="{{ csp_nonce }}">
+</head>
+<body>
+  <main class="summary">
+    <h1>{{ title }}</h1>
+    <p>{{ detail }}</p>
+    <p>POST the trip to <code>/api/v1/fuel-plans</code> again for a fresh link.</p>
+  </main>
+</body>
+</html>
