@@ -24,6 +24,7 @@ def route_map(request: HttpRequest, token: str) -> HttpResponse:
         return _error(request, errors.InvalidMapToken("This map link is not valid."))
 
     throttle = PlanThrottle()
+    # A plain Django view: DRF types want its Request, but the throttle only reads META.
     if not throttle.allow_request(request, None):  # type: ignore[arg-type]
         problem = errors.RateLimited(
             "Too many requests; try again shortly.",

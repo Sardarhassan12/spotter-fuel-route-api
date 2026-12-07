@@ -26,3 +26,7 @@ CSRF_COOKIE_SECURE = True
 STORAGES = {
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
 }
+
+# The API is stateless: no cookies, sessions or forms, and clients authenticate with a
+# header, so there is nothing for CSRF protection to protect.
+SILENCED_SYSTEM_CHECKS = ["security.W003"]
