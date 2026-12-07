@@ -23,6 +23,7 @@ INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.staticfiles",
     "rest_framework",
+    "apps.stations",
 ]
 
 MIDDLEWARE = [
@@ -127,5 +128,13 @@ LOGGING = {
         # 4xx answers are logged by our own exception handler without the raw input.
         "django.request": {"handlers": ["console"], "level": "ERROR", "propagate": False},
         "django.server": {"handlers": ["console"], "level": "INFO", "propagate": False},
+        # httpx logs every URL at INFO, and routing URLs carry coordinates.
+        "httpx": {"level": "WARNING"},
+        "httpcore": {"level": "WARNING"},
     },
 }
+
+# Sent on every outbound request; Nominatim and the OSRM demo ask for an identifying agent.
+HTTP_USER_AGENT = env.str(
+    "HTTP_USER_AGENT", default="spotter-fuel-route/1.0 (alihassan.dev00@gmail.com)"
+)

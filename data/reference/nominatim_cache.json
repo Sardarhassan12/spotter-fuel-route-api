@@ -1,0 +1,2461 @@
+{
+ "source": "Nominatim (OpenStreetMap), data (c) OpenStreetMap contributors, ODbL",
+ "user_agent": "spotter-fuel-route/1.0 (alihassan.dev00@gmail.com)",
+ "updated_at": "2026-12-06T12:52:37+00:00",
+ "results": {
+  "AL|EASTABOGA": {
+   "lat": 33.60594,
+   "lng": -86.02136,
+   "radius_mi": 1.8,
+   "ref": "nominatim:node/153523999",
+   "type": "hamlet"
+  },
+  "AL|FACKLER": {
+   "lat": 34.79258,
+   "lng": -85.90998,
+   "radius_mi": 1.79,
+   "ref": "nominatim:node/153589295",
+   "type": "hamlet"
+  },
+  "AL|IRVINGTON": {
+   "lat": 30.50686,
+   "lng": -88.23389,
+   "radius_mi": 1.82,
+   "ref": "nominatim:node/153705970",
+   "type": "hamlet"
+  },
+  "AL|KNOXVILLE": {
+   "lat": 33.59177,
+   "lng": -85.89719,
+   "radius_mi": 1.8,
+   "ref": "nominatim:node/153465275",
+   "type": "hamlet"
+  },
+  "AR|BENTON": {
+   "lat": 34.56454,
+   "lng": -92.58683,
+   "radius_mi": 7.42,
+   "ref": "nominatim:relation/111083",
+   "type": "administrative"
+  },
+  "AR|GREENBRIER": {
+   "lat": 35.23393,
+   "lng": -92.38778,
+   "radius_mi": 2.3,
+   "ref": "nominatim:relation/13650833",
+   "type": "administrative"
+  },
+  "AR|HARDY": {
+   "lat": 36.3159,
+   "lng": -91.48264,
+   "radius_mi": 2.9,
+   "ref": "nominatim:relation/111576",
+   "type": "administrative"
+  },
+  "AR|HARRISON": {
+   "lat": 36.22979,
+   "lng": -93.10768,
+   "radius_mi": 4.06,
+   "ref": "nominatim:relation/111203",
+   "type": "administrative"
+  },
+  "AR|MARION": {
+   "lat": 35.21298,
+   "lng": -90.19498,
+   "radius_mi": 6.57,
+   "ref": "nominatim:relation/111115",
+   "type": "administrative"
+  },
+  "AR|MAUMELLE": {
+   "lat": 34.85661,
+   "lng": -92.40569,
+   "radius_mi": 3.9,
+   "ref": "nominatim:relation/8542773",
+   "type": "administrative"
+  },
+  "AR|OZARK": {
+   "lat": 35.4888,
+   "lng": -93.83152,
+   "radius_mi": 3.12,
+   "ref": "nominatim:relation/111126",
+   "type": "administrative"
+  },
+  "AR|PALESTINE": {
+   "lat": 34.97199,
+   "lng": -90.90356,
+   "radius_mi": 1.65,
+   "ref": "nominatim:relation/13653988",
+   "type": "administrative"
+  },
+  "AR|SEARCY": {
+   "lat": 35.25064,
+   "lng": -91.73625,
+   "radius_mi": 5.31,
+   "ref": "nominatim:relation/111052",
+   "type": "administrative"
+  },
+  "AR|WEST HELENA": {
+   "lat": 34.54401,
+   "lng": -90.64262,
+   "radius_mi": 1.79,
+   "ref": "nominatim:node/151584720",
+   "type": "suburb"
+  },
+  "AZ|ASH FORK": {
+   "lat": 35.2243,
+   "lng": -112.48397,
+   "radius_mi": 1.78,
+   "ref": "nominatim:node/150964804",
+   "type": "village"
+  },
+  "AZ|DEWEY": {
+   "lat": 34.52976,
+   "lng": -112.24211,
+   "radius_mi": 0.9,
+   "ref": "nominatim:node/150948691",
+   "type": "quarter"
+  },
+  "AZ|LAKE HAVASU CITY": {
+   "lat": 34.47555,
+   "lng": -114.32859,
+   "radius_mi": 9.29,
+   "ref": "nominatim:relation/253596",
+   "type": "administrative"
+  },
+  "AZ|WILLIAMS": {
+   "lat": 35.25085,
+   "lng": -112.18729,
+   "radius_mi": 6.74,
+   "ref": "nominatim:relation/6022701",
+   "type": "administrative"
+  },
+  "AZ|WILLOW BEACH": {
+   "lat": 35.86978,
+   "lng": -114.66007,
+   "radius_mi": 1.78,
+   "ref": "nominatim:node/8358755414",
+   "type": "hamlet"
+  },
+  "CO|DUMONT": {
+   "lat": 39.76469,
+   "lng": -105.60034,
+   "radius_mi": 1.74,
+   "ref": "nominatim:node/151370749",
+   "type": "hamlet"
+  },
+  "CT|MILLDALE": {
+   "lat": 41.56614,
+   "lng": -72.89997,
+   "radius_mi": 1.73,
+   "ref": "nominatim:node/158846729",
+   "type": "village"
+  },
+  "FL|LAKE BUTLER": {
+   "lat": 30.02274,
+   "lng": -82.33956,
+   "radius_mi": 1.4,
+   "ref": "nominatim:relation/118910",
+   "type": "administrative"
+  },
+  "FL|MC ALPIN": null,
+  "FL|MIDWAY": {
+   "lat": 30.49548,
+   "lng": -84.45435,
+   "radius_mi": 4.12,
+   "ref": "nominatim:relation/117193",
+   "type": "administrative"
+  },
+  "FL|ST JOHNS": null,
+  "FL|SUMMERFIELD": {
+   "lat": 29.00859,
+   "lng": -82.03481,
+   "radius_mi": 1.84,
+   "ref": "nominatim:node/154029764",
+   "type": "hamlet"
+  },
+  "GA|ELLABELL": {
+   "lat": 32.12354,
+   "lng": -81.48567,
+   "radius_mi": 1.81,
+   "ref": "nominatim:node/153919060",
+   "type": "hamlet"
+  },
+  "GA|ELLENWOOD": {
+   "lat": 33.61011,
+   "lng": -84.28798,
+   "radius_mi": 1.8,
+   "ref": "nominatim:node/153894191",
+   "type": "hamlet"
+  },
+  "GA|FORTSON": {
+   "lat": 33.37789,
+   "lng": -84.28881,
+   "radius_mi": 1.8,
+   "ref": "nominatim:node/153930976",
+   "type": "hamlet"
+  },
+  "GA|MIDLAND": {
+   "lat": 32.57486,
+   "lng": -84.82715,
+   "radius_mi": 0.9,
+   "ref": "nominatim:node/154107771",
+   "type": "neighbourhood"
+  },
+  "GA|RABUN GAP": {
+   "lat": 34.95721,
+   "lng": -83.38645,
+   "radius_mi": 1.79,
+   "ref": "nominatim:node/12459700782",
+   "type": "hamlet"
+  },
+  "GA|RISING FAWN": {
+   "lat": 34.76008,
+   "lng": -85.53108,
+   "radius_mi": 1.79,
+   "ref": "nominatim:node/153692234",
+   "type": "hamlet"
+  },
+  "IA|CARROLL": {
+   "lat": 42.06511,
+   "lng": -94.86661,
+   "radius_mi": 2.43,
+   "ref": "nominatim:relation/128683",
+   "type": "administrative"
+  },
+  "IA|CLEAR LAKE": {
+   "lat": 43.13708,
+   "lng": -93.38136,
+   "radius_mi": 3.64,
+   "ref": "nominatim:relation/128364",
+   "type": "administrative"
+  },
+  "IA|CLINTON": {
+   "lat": 41.85028,
+   "lng": -90.18775,
+   "radius_mi": 9.0,
+   "ref": "nominatim:relation/128312",
+   "type": "administrative"
+  },
+  "IA|COLFAX": {
+   "lat": 41.67772,
+   "lng": -93.24523,
+   "radius_mi": 2.08,
+   "ref": "nominatim:relation/128534",
+   "type": "administrative"
+  },
+  "IA|CRESCO": {
+   "lat": 43.37361,
+   "lng": -92.11614,
+   "radius_mi": 1.69,
+   "ref": "nominatim:relation/128530",
+   "type": "administrative"
+  },
+  "IA|DELAWARE": {
+   "lat": 42.47527,
+   "lng": -91.34542,
+   "radius_mi": 0.98,
+   "ref": "nominatim:relation/128566",
+   "type": "administrative"
+  },
+  "IA|DES MOINES": {
+   "lat": 41.58687,
+   "lng": -93.62495,
+   "radius_mi": 8.59,
+   "ref": "nominatim:relation/128653",
+   "type": "administrative"
+  },
+  "IA|ELLSWORTH": {
+   "lat": 42.3121,
+   "lng": -93.5787,
+   "radius_mi": 1.29,
+   "ref": "nominatim:relation/129236",
+   "type": "administrative"
+  },
+  "IA|FLOYD": {
+   "lat": 43.1279,
+   "lng": -92.73659,
+   "radius_mi": 0.84,
+   "ref": "nominatim:relation/128614",
+   "type": "administrative"
+  },
+  "IA|FOREST CITY": {
+   "lat": 43.26267,
+   "lng": -93.63767,
+   "radius_mi": 2.77,
+   "ref": "nominatim:relation/128775",
+   "type": "administrative"
+  },
+  "IA|GARNER": {
+   "lat": 43.10215,
+   "lng": -93.60201,
+   "radius_mi": 1.56,
+   "ref": "nominatim:relation/128984",
+   "type": "administrative"
+  },
+  "IA|GREENE": {
+   "lat": 42.89622,
+   "lng": -92.80302,
+   "radius_mi": 1.03,
+   "ref": "nominatim:relation/128663",
+   "type": "administrative"
+  },
+  "IA|HOLLAND": {
+   "lat": 42.39893,
+   "lng": -92.80019,
+   "radius_mi": 0.46,
+   "ref": "nominatim:relation/128975",
+   "type": "administrative"
+  },
+  "IA|INDEPENDENCE": {
+   "lat": 42.46857,
+   "lng": -91.88912,
+   "radius_mi": 3.72,
+   "ref": "nominatim:relation/128780",
+   "type": "administrative"
+  },
+  "IA|JEFFERSON": {
+   "lat": 42.01606,
+   "lng": -94.37411,
+   "radius_mi": 2.74,
+   "ref": "nominatim:relation/129187",
+   "type": "administrative"
+  },
+  "IA|MARION": {
+   "lat": 42.03298,
+   "lng": -91.59873,
+   "radius_mi": 5.28,
+   "ref": "nominatim:relation/129081",
+   "type": "administrative"
+  },
+  "IA|MILFORD": {
+   "lat": 43.32396,
+   "lng": -95.1508,
+   "radius_mi": 2.56,
+   "ref": "nominatim:relation/128805",
+   "type": "administrative"
+  },
+  "IA|MONROE": {
+   "lat": 41.52221,
+   "lng": -93.10187,
+   "radius_mi": 1.37,
+   "ref": "nominatim:relation/128538",
+   "type": "administrative"
+  },
+  "IA|NEVADA": {
+   "lat": 42.02277,
+   "lng": -93.45243,
+   "radius_mi": 3.88,
+   "ref": "nominatim:relation/128938",
+   "type": "administrative"
+  },
+  "IA|NEWTON": {
+   "lat": 41.69971,
+   "lng": -93.05389,
+   "radius_mi": 3.14,
+   "ref": "nominatim:relation/128320",
+   "type": "administrative"
+  },
+  "IA|OSCEOLA": {
+   "lat": 41.03412,
+   "lng": -93.76656,
+   "radius_mi": 4.91,
+   "ref": "nominatim:relation/128526",
+   "type": "administrative"
+  },
+  "IA|PERRY": {
+   "lat": 41.83865,
+   "lng": -94.10664,
+   "radius_mi": 2.51,
+   "ref": "nominatim:relation/129242",
+   "type": "administrative"
+  },
+  "IA|RED OAK": {
+   "lat": 41.00952,
+   "lng": -95.22825,
+   "radius_mi": 2.12,
+   "ref": "nominatim:relation/128570",
+   "type": "administrative"
+  },
+  "IA|RIVERSIDE": {
+   "lat": 41.47972,
+   "lng": -91.58127,
+   "radius_mi": 3.72,
+   "ref": "nominatim:relation/128894",
+   "type": "administrative"
+  },
+  "IA|ROCKWELL CITY": {
+   "lat": 42.39526,
+   "lng": -94.63387,
+   "radius_mi": 1.71,
+   "ref": "nominatim:relation/129209",
+   "type": "administrative"
+  },
+  "IA|TAMA": {
+   "lat": 41.9626,
+   "lng": -92.57928,
+   "radius_mi": 2.17,
+   "ref": "nominatim:relation/128343",
+   "type": "administrative"
+  },
+  "IA|TIPTON": {
+   "lat": 41.7697,
+   "lng": -91.12817,
+   "radius_mi": 1.3,
+   "ref": "nominatim:relation/128607",
+   "type": "administrative"
+  },
+  "IA|URBANA": {
+   "lat": 42.22379,
+   "lng": -91.87552,
+   "radius_mi": 1.84,
+   "ref": "nominatim:relation/128595",
+   "type": "administrative"
+  },
+  "IA|WALNUT": {
+   "lat": 41.47726,
+   "lng": -95.22207,
+   "radius_mi": 2.19,
+   "ref": "nominatim:relation/129091",
+   "type": "administrative"
+  },
+  "IA|WASHINGTON": {
+   "lat": 41.29908,
+   "lng": -91.69237,
+   "radius_mi": 2.15,
+   "ref": "nominatim:relation/5541605",
+   "type": "administrative"
+  },
+  "IA|WATERLOO": {
+   "lat": 42.49827,
+   "lng": -92.33287,
+   "radius_mi": 7.51,
+   "ref": "nominatim:relation/129219",
+   "type": "administrative"
+  },
+  "IA|WEBSTER CITY": {
+   "lat": 42.46957,
+   "lng": -93.81839,
+   "radius_mi": 3.56,
+   "ref": "nominatim:relation/128390",
+   "type": "administrative"
+  },
+  "IA|WILLIAMS": {
+   "lat": 42.48714,
+   "lng": -93.54471,
+   "radius_mi": 1.07,
+   "ref": "nominatim:relation/129231",
+   "type": "administrative"
+  },
+  "IL|BENTON": {
+   "lat": 37.99672,
+   "lng": -88.92007,
+   "radius_mi": 6.02,
+   "ref": "nominatim:relation/126904",
+   "type": "administrative"
+  },
+  "IL|EDWARDS": {
+   "lat": 40.74587,
+   "lng": -89.74427,
+   "radius_mi": 1.73,
+   "ref": "nominatim:node/153725830",
+   "type": "hamlet"
+  },
+  "IL|ELWOOD": {
+   "lat": 41.40392,
+   "lng": -88.11172,
+   "radius_mi": 4.52,
+   "ref": "nominatim:relation/122030",
+   "type": "administrative"
+  },
+  "IL|FAIRFIELD": {
+   "lat": 38.37894,
+   "lng": -88.35977,
+   "radius_mi": 3.81,
+   "ref": "nominatim:relation/126956",
+   "type": "administrative"
+  },
+  "IL|FLORA": {
+   "lat": 38.66894,
+   "lng": -88.4856,
+   "radius_mi": 2.68,
+   "ref": "nominatim:relation/126705",
+   "type": "administrative"
+  },
+  "IL|FRANKFORT": {
+   "lat": 41.49795,
+   "lng": -87.84959,
+   "radius_mi": 5.08,
+   "ref": "nominatim:relation/125777",
+   "type": "administrative"
+  },
+  "IL|GREENVILLE": {
+   "lat": 38.89227,
+   "lng": -89.41314,
+   "radius_mi": 3.91,
+   "ref": "nominatim:relation/127048",
+   "type": "administrative"
+  },
+  "IL|LINCOLN": {
+   "lat": 40.14813,
+   "lng": -89.36366,
+   "radius_mi": 3.17,
+   "ref": "nominatim:relation/126206",
+   "type": "administrative"
+  },
+  "IL|MARION": {
+   "lat": 37.73061,
+   "lng": -88.93313,
+   "radius_mi": 11.71,
+   "ref": "nominatim:relation/125817",
+   "type": "administrative"
+  },
+  "IL|MONTGOMERY": {
+   "lat": 41.72896,
+   "lng": -88.34207,
+   "radius_mi": 4.99,
+   "ref": "nominatim:relation/124822",
+   "type": "administrative"
+  },
+  "IL|SALEM": {
+   "lat": 38.62699,
+   "lng": -88.94562,
+   "radius_mi": 4.2,
+   "ref": "nominatim:relation/126220",
+   "type": "administrative"
+  },
+  "IL|TROY": {
+   "lat": 38.72921,
+   "lng": -89.88315,
+   "radius_mi": 3.45,
+   "ref": "nominatim:relation/126645",
+   "type": "administrative"
+  },
+  "IL|WILMINGTON": {
+   "lat": 39.47944,
+   "lng": -90.48746,
+   "radius_mi": 0.86,
+   "ref": "nominatim:relation/126248",
+   "type": "administrative"
+  },
+  "IN|BLOOMFIELD": {
+   "lat": 39.02631,
+   "lng": -86.9379,
+   "radius_mi": 1.26,
+   "ref": "nominatim:relation/127629",
+   "type": "administrative"
+  },
+  "IN|BUTLER": {
+   "lat": 41.42977,
+   "lng": -84.87135,
+   "radius_mi": 1.81,
+   "ref": "nominatim:relation/127767",
+   "type": "administrative"
+  },
+  "IN|DECATUR": {
+   "lat": 40.8306,
+   "lng": -84.92913,
+   "radius_mi": 2.66,
+   "ref": "nominatim:relation/127758",
+   "type": "administrative"
+  },
+  "IN|ELKHART": {
+   "lat": 41.68199,
+   "lng": -85.97667,
+   "radius_mi": 6.76,
+   "ref": "nominatim:relation/127865",
+   "type": "administrative"
+  },
+  "IN|GENEVA": {
+   "lat": 40.59245,
+   "lng": -84.96129,
+   "radius_mi": 1.52,
+   "ref": "nominatim:relation/127759",
+   "type": "administrative"
+  },
+  "IN|GREENFIELD": {
+   "lat": 39.78551,
+   "lng": -85.7682,
+   "radius_mi": 3.98,
+   "ref": "nominatim:relation/127785",
+   "type": "administrative"
+  },
+  "IN|GROVERTOWN": {
+   "lat": 41.37504,
+   "lng": -86.50473,
+   "radius_mi": 1.73,
+   "ref": "nominatim:node/153593946",
+   "type": "hamlet"
+  },
+  "IN|HAMMOND": {
+   "lat": 41.6174,
+   "lng": -87.52201,
+   "radius_mi": 7.9,
+   "ref": "nominatim:relation/127193",
+   "type": "administrative"
+  },
+  "IN|HIGHLAND": {
+   "lat": 38.04506,
+   "lng": -87.56293,
+   "radius_mi": 1.57,
+   "ref": "nominatim:relation/127281",
+   "type": "administrative"
+  },
+  "IN|LAFAYETTE": {
+   "lat": 40.41912,
+   "lng": -86.8919,
+   "radius_mi": 6.41,
+   "ref": "nominatim:relation/127729",
+   "type": "administrative"
+  },
+  "IN|MADISON": {
+   "lat": 38.73589,
+   "lng": -85.37996,
+   "radius_mi": 3.9,
+   "ref": "nominatim:relation/127599",
+   "type": "administrative"
+  },
+  "IN|MARION": {
+   "lat": 40.55837,
+   "lng": -85.65914,
+   "radius_mi": 6.67,
+   "ref": "nominatim:relation/127576",
+   "type": "administrative"
+  },
+  "IN|MIDDLEBURY": {
+   "lat": 41.67507,
+   "lng": -85.70603,
+   "radius_mi": 2.65,
+   "ref": "nominatim:relation/127862",
+   "type": "administrative"
+  },
+  "IN|PORTAGE": {
+   "lat": 41.57587,
+   "lng": -87.17615,
+   "radius_mi": 5.71,
+   "ref": "nominatim:relation/127426",
+   "type": "administrative"
+  },
+  "IN|ST CROIX": {
+   "lat": 38.22395,
+   "lng": -86.58634,
+   "radius_mi": 1.76,
+   "ref": "nominatim:node/153758582",
+   "type": "village"
+  },
+  "IN|TIPTON": {
+   "lat": 40.28226,
+   "lng": -86.0411,
+   "radius_mi": 1.83,
+   "ref": "nominatim:relation/127651",
+   "type": "administrative"
+  },
+  "IN|WARREN": {
+   "lat": 40.68282,
+   "lng": -85.4272,
+   "radius_mi": 1.31,
+   "ref": "nominatim:relation/127586",
+   "type": "administrative"
+  },
+  "IN|WASHINGTON": {
+   "lat": 38.65922,
+   "lng": -87.17279,
+   "radius_mi": 3.56,
+   "ref": "nominatim:relation/127878",
+   "type": "administrative"
+  },
+  "IN|WATERLOO": {
+   "lat": 41.43184,
+   "lng": -85.02139,
+   "radius_mi": 1.87,
+   "ref": "nominatim:relation/127762",
+   "type": "administrative"
+  },
+  "KS|BELLEVILLE": {
+   "lat": 39.82467,
+   "lng": -97.63256,
+   "radius_mi": 1.78,
+   "ref": "nominatim:relation/130228",
+   "type": "administrative"
+  },
+  "KS|FAIRVIEW": {
+   "lat": 39.84111,
+   "lng": -95.72804,
+   "radius_mi": 0.57,
+   "ref": "nominatim:relation/129959",
+   "type": "administrative"
+  },
+  "KS|HANOVER": {
+   "lat": 39.89389,
+   "lng": -96.87947,
+   "radius_mi": 0.89,
+   "ref": "nominatim:relation/130210",
+   "type": "administrative"
+  },
+  "KS|LAKIN": {
+   "lat": 37.94058,
+   "lng": -101.25489,
+   "radius_mi": 1.08,
+   "ref": "nominatim:relation/129774",
+   "type": "administrative"
+  },
+  "KS|LAWRENCE": {
+   "lat": 38.97191,
+   "lng": -95.23594,
+   "radius_mi": 7.86,
+   "ref": "nominatim:relation/129955",
+   "type": "administrative"
+  },
+  "KS|MARYSVILLE": {
+   "lat": 39.84173,
+   "lng": -96.64806,
+   "radius_mi": 3.04,
+   "ref": "nominatim:relation/130242",
+   "type": "administrative"
+  },
+  "KS|MCPHERSON": {
+   "lat": 38.37084,
+   "lng": -97.66421,
+   "radius_mi": 3.36,
+   "ref": "nominatim:relation/129710",
+   "type": "administrative"
+  },
+  "KS|NORTON": {
+   "lat": 39.83389,
+   "lng": -99.89151,
+   "radius_mi": 1.71,
+   "ref": "nominatim:relation/130107",
+   "type": "administrative"
+  },
+  "KS|OTTAWA": {
+   "lat": 38.61538,
+   "lng": -95.26785,
+   "radius_mi": 5.95,
+   "ref": "nominatim:relation/130254",
+   "type": "administrative"
+  },
+  "KS|WASHINGTON": {
+   "lat": 39.81803,
+   "lng": -97.05056,
+   "radius_mi": 1.29,
+   "ref": "nominatim:relation/130216",
+   "type": "administrative"
+  },
+  "KY|GLENDALE": {
+   "lat": 37.60173,
+   "lng": -85.90552,
+   "radius_mi": 1.76,
+   "ref": "nominatim:node/153422988",
+   "type": "village"
+  },
+  "KY|ISOM": {
+   "lat": 37.18788,
+   "lng": -82.89877,
+   "radius_mi": 1.77,
+   "ref": "nominatim:node/154110519",
+   "type": "hamlet"
+  },
+  "KY|MIDDLESBORO": {
+   "lat": 36.6073,
+   "lng": -83.71433,
+   "radius_mi": 3.07,
+   "ref": "nominatim:relation/130861",
+   "type": "administrative"
+  },
+  "KY|PENDLETON": {
+   "lat": 38.46229,
+   "lng": -85.30357,
+   "radius_mi": 1.76,
+   "ref": "nominatim:node/153453982",
+   "type": "hamlet"
+  },
+  "KY|WADDY": {
+   "lat": 38.13702,
+   "lng": -85.0744,
+   "radius_mi": 1.76,
+   "ref": "nominatim:node/153411662",
+   "type": "hamlet"
+  },
+  "LA|AMITE": {
+   "lat": 30.72657,
+   "lng": -90.50898,
+   "radius_mi": 2.09,
+   "ref": "nominatim:relation/132172",
+   "type": "administrative"
+  },
+  "LA|BETHANY": {
+   "lat": 32.37377,
+   "lng": -94.03796,
+   "radius_mi": 1.81,
+   "ref": "nominatim:node/151628877",
+   "type": "hamlet"
+  },
+  "MA|BRIDGEWATER": {
+   "lat": 41.99022,
+   "lng": -70.97544,
+   "radius_mi": 5.82,
+   "ref": "nominatim:relation/2395776",
+   "type": "administrative"
+  },
+  "MA|NEWTON LOWER FALLS": {
+   "lat": 42.3258,
+   "lng": -71.25634,
+   "radius_mi": 1.72,
+   "ref": "nominatim:node/158807334",
+   "type": "village"
+  },
+  "MA|NORTH BILLERICA": {
+   "lat": 42.58526,
+   "lng": -71.28776,
+   "radius_mi": 1.72,
+   "ref": "nominatim:node/158856557",
+   "type": "village"
+  },
+  "MA|NORTH OXFORD": {
+   "lat": 42.15009,
+   "lng": -71.86841,
+   "radius_mi": 1.72,
+   "ref": "nominatim:node/158802710",
+   "type": "hamlet"
+  },
+  "MD|CURTIS BAY": {
+   "lat": 39.22522,
+   "lng": -76.59003,
+   "radius_mi": 0.93,
+   "ref": "nominatim:relation/12823459",
+   "type": "administrative"
+  },
+  "MD|HUNT VALLEY": {
+   "lat": 39.49226,
+   "lng": -76.65895,
+   "radius_mi": 1.75,
+   "ref": "nominatim:node/158224412",
+   "type": "suburb"
+  },
+  "MD|MILLERSVILLE": {
+   "lat": 39.05955,
+   "lng": -76.64802,
+   "radius_mi": 1.75,
+   "ref": "nominatim:node/158587428",
+   "type": "hamlet"
+  },
+  "MD|NEWBURG": {
+   "lat": 38.37735,
+   "lng": -76.95331,
+   "radius_mi": 1.76,
+   "ref": "nominatim:node/158270455",
+   "type": "village"
+  },
+  "MD|NOTTINGHAM": {
+   "lat": 39.364,
+   "lng": -76.45218,
+   "radius_mi": 0.87,
+   "ref": "nominatim:node/158261393",
+   "type": "neighbourhood"
+  },
+  "MD|WESTOVER": {
+   "lat": 38.12401,
+   "lng": -75.70632,
+   "radius_mi": 1.76,
+   "ref": "nominatim:node/158373231",
+   "type": "hamlet"
+  },
+  "ME|LINCOLN": {
+   "lat": 45.36224,
+   "lng": -68.50472,
+   "radius_mi": 9.56,
+   "ref": "nominatim:relation/132807",
+   "type": "administrative"
+  },
+  "MI|CALEDONIA": {
+   "lat": 42.78912,
+   "lng": -85.51634,
+   "radius_mi": 1.54,
+   "ref": "nominatim:relation/134774",
+   "type": "administrative"
+  },
+  "MI|CASCO": {
+   "lat": 42.75253,
+   "lng": -82.67158,
+   "radius_mi": 5.23,
+   "ref": "nominatim:relation/904188",
+   "type": "administrative"
+  },
+  "MI|HOLLAND": {
+   "lat": 42.7876,
+   "lng": -86.10908,
+   "radius_mi": 4.98,
+   "ref": "nominatim:relation/134433",
+   "type": "administrative"
+  },
+  "MI|MARQUETTE": {
+   "lat": 46.54349,
+   "lng": -87.39643,
+   "radius_mi": 3.95,
+   "ref": "nominatim:relation/134503",
+   "type": "administrative"
+  },
+  "MI|MIDDLETON": {
+   "lat": 43.18337,
+   "lng": -84.70889,
+   "radius_mi": 1.71,
+   "ref": "nominatim:node/154067462",
+   "type": "village"
+  },
+  "MI|MONROE": {
+   "lat": 41.9145,
+   "lng": -83.39683,
+   "radius_mi": 4.1,
+   "ref": "nominatim:relation/134905",
+   "type": "administrative"
+  },
+  "MI|NEW BOSTON": {
+   "lat": 42.16254,
+   "lng": -83.40299,
+   "radius_mi": 1.72,
+   "ref": "nominatim:node/153838819",
+   "type": "hamlet"
+  },
+  "MI|NEWPORT": {
+   "lat": 42.00227,
+   "lng": -83.30854,
+   "radius_mi": 1.72,
+   "ref": "nominatim:node/153933826",
+   "type": "hamlet"
+  },
+  "MI|OTTAWA LAKE": {
+   "lat": 41.76415,
+   "lng": -83.74939,
+   "radius_mi": 1.72,
+   "ref": "nominatim:node/6340828350",
+   "type": "hamlet"
+  },
+  "MI|RAPID RIVER": {
+   "lat": 45.92691,
+   "lng": -86.96708,
+   "radius_mi": 1.68,
+   "ref": "nominatim:node/153755780",
+   "type": "village"
+  },
+  "MI|SAWYER": {
+   "lat": 41.88532,
+   "lng": -86.58947,
+   "radius_mi": 1.72,
+   "ref": "nominatim:node/153476402",
+   "type": "hamlet"
+  },
+  "MI|SMITHS CREEK": {
+   "lat": 42.91392,
+   "lng": -82.60381,
+   "radius_mi": 1.71,
+   "ref": "nominatim:node/154100371",
+   "type": "hamlet"
+  },
+  "MI|WARREN": {
+   "lat": 42.49326,
+   "lng": -83.00627,
+   "radius_mi": 5.2,
+   "ref": "nominatim:relation/135048",
+   "type": "administrative"
+  },
+  "MI|WEST BRANCH": {
+   "lat": 44.27641,
+   "lng": -84.23861,
+   "radius_mi": 1.27,
+   "ref": "nominatim:relation/135125",
+   "type": "administrative"
+  },
+  "MN|ADRIAN": {
+   "lat": 43.63494,
+   "lng": -95.93336,
+   "radius_mi": 1.19,
+   "ref": "nominatim:relation/137416",
+   "type": "administrative"
+  },
+  "MN|ALDEN": {
+   "lat": 43.67034,
+   "lng": -93.5762,
+   "radius_mi": 0.78,
+   "ref": "nominatim:relation/137590",
+   "type": "administrative"
+  },
+  "MN|ANDOVER": {
+   "lat": 45.2333,
+   "lng": -93.29134,
+   "radius_mi": 5.83,
+   "ref": "nominatim:relation/136833",
+   "type": "administrative"
+  },
+  "MN|BYRON": {
+   "lat": 44.03259,
+   "lng": -92.64544,
+   "radius_mi": 2.39,
+   "ref": "nominatim:relation/137104",
+   "type": "administrative"
+  },
+  "MN|JACKSON": {
+   "lat": 43.62079,
+   "lng": -94.9886,
+   "radius_mi": 2.83,
+   "ref": "nominatim:relation/136989",
+   "type": "administrative"
+  },
+  "MN|KIMBALL": {
+   "lat": 45.31248,
+   "lng": -94.30027,
+   "radius_mi": 1.27,
+   "ref": "nominatim:relation/137720",
+   "type": "administrative"
+  },
+  "MN|MOOSE LAKE": {
+   "lat": 46.45437,
+   "lng": -92.76198,
+   "radius_mi": 2.8,
+   "ref": "nominatim:relation/137333",
+   "type": "administrative"
+  },
+  "MN|ROGERS": {
+   "lat": 45.18886,
+   "lng": -93.55246,
+   "radius_mi": 5.76,
+   "ref": "nominatim:relation/137442",
+   "type": "administrative"
+  },
+  "MN|ST JOSEPH": {
+   "lat": 45.56452,
+   "lng": -94.31805,
+   "radius_mi": 3.2,
+   "ref": "nominatim:relation/137711",
+   "type": "administrative"
+  },
+  "MN|WINDOM": {
+   "lat": 43.86635,
+   "lng": -95.11694,
+   "radius_mi": 2.57,
+   "ref": "nominatim:relation/136963",
+   "type": "administrative"
+  },
+  "MO|BOIS D ARC": {
+   "lat": 37.25644,
+   "lng": -93.5077,
+   "radius_mi": 1.77,
+   "ref": "nominatim:node/151875878",
+   "type": "hamlet"
+  },
+  "MO|BOWLING GREEN": {
+   "lat": 39.34199,
+   "lng": -91.19514,
+   "radius_mi": 2.91,
+   "ref": "nominatim:relation/141359",
+   "type": "administrative"
+  },
+  "MO|CENTER": {
+   "lat": 39.5081,
+   "lng": -91.52877,
+   "radius_mi": 0.59,
+   "ref": "nominatim:relation/141459",
+   "type": "administrative"
+  },
+  "MO|CLINTON": {
+   "lat": 38.36863,
+   "lng": -93.77827,
+   "radius_mi": 3.12,
+   "ref": "nominatim:relation/140549",
+   "type": "administrative"
+  },
+  "MO|GALLATIN": {
+   "lat": 39.91483,
+   "lng": -93.96222,
+   "radius_mi": 2.03,
+   "ref": "nominatim:relation/141121",
+   "type": "administrative"
+  },
+  "MO|HAMILTON": {
+   "lat": 39.74362,
+   "lng": -93.99827,
+   "radius_mi": 1.48,
+   "ref": "nominatim:relation/141086",
+   "type": "administrative"
+  },
+  "MO|HAZELWOOD": {
+   "lat": 38.77614,
+   "lng": -90.37159,
+   "radius_mi": 4.82,
+   "ref": "nominatim:relation/139992",
+   "type": "administrative"
+  },
+  "MO|JACKSON": {
+   "lat": 37.38283,
+   "lng": -89.66845,
+   "radius_mi": 4.41,
+   "ref": "nominatim:relation/141046",
+   "type": "administrative"
+  },
+  "MO|JASPER": {
+   "lat": 37.33621,
+   "lng": -94.30191,
+   "radius_mi": 0.94,
+   "ref": "nominatim:relation/141759",
+   "type": "administrative"
+  },
+  "MO|LEBANON": {
+   "lat": 37.68067,
+   "lng": -92.66378,
+   "radius_mi": 4.24,
+   "ref": "nominatim:relation/140312",
+   "type": "administrative"
+  },
+  "MO|LIBERTY": {
+   "lat": 39.24648,
+   "lng": -94.41908,
+   "radius_mi": 5.87,
+   "ref": "nominatim:relation/141013",
+   "type": "administrative"
+  },
+  "MO|NORWOOD": {
+   "lat": 37.10839,
+   "lng": -92.41489,
+   "radius_mi": 1.15,
+   "ref": "nominatim:relation/140535",
+   "type": "administrative"
+  },
+  "MO|OZARK": {
+   "lat": 37.02071,
+   "lng": -93.20528,
+   "radius_mi": 6.32,
+   "ref": "nominatim:relation/141237",
+   "type": "administrative"
+  },
+  "MO|RICH HILL": {
+   "lat": 38.09642,
+   "lng": -94.36106,
+   "radius_mi": 1.18,
+   "ref": "nominatim:relation/141698",
+   "type": "administrative"
+  },
+  "MO|RICHLAND": {
+   "lat": 37.85698,
+   "lng": -92.40434,
+   "radius_mi": 1.85,
+   "ref": "nominatim:relation/141146",
+   "type": "administrative"
+  },
+  "MO|RIDGEDALE": {
+   "lat": 36.50395,
+   "lng": -93.22379,
+   "radius_mi": 1.77,
+   "ref": "nominatim:node/151348476",
+   "type": "hamlet"
+  },
+  "MO|SALEM": {
+   "lat": 37.6456,
+   "lng": -91.53598,
+   "radius_mi": 2.0,
+   "ref": "nominatim:relation/141271",
+   "type": "administrative"
+  },
+  "MO|SPRINGFIELD": {
+   "lat": 37.20817,
+   "lng": -93.29227,
+   "radius_mi": 10.6,
+   "ref": "nominatim:relation/141244",
+   "type": "administrative"
+  },
+  "MO|ST JAMES": {
+   "lat": 37.99706,
+   "lng": -91.614,
+   "radius_mi": 3.59,
+   "ref": "nominatim:relation/141326",
+   "type": "administrative"
+  },
+  "MO|TAYLOR": {
+   "lat": 39.9381,
+   "lng": -91.52377,
+   "radius_mi": 1.74,
+   "ref": "nominatim:node/151367225",
+   "type": "hamlet"
+  },
+  "MO|WAYLAND": {
+   "lat": 40.39449,
+   "lng": -91.58321,
+   "radius_mi": 0.7,
+   "ref": "nominatim:relation/141778",
+   "type": "administrative"
+  },
+  "MO|WINDSOR": {
+   "lat": 38.53224,
+   "lng": -93.52215,
+   "radius_mi": 1.42,
+   "ref": "nominatim:relation/140511",
+   "type": "administrative"
+  },
+  "MS|BELDEN": {
+   "lat": 34.31038,
+   "lng": -88.78839,
+   "radius_mi": 1.79,
+   "ref": "nominatim:node/153382504",
+   "type": "hamlet"
+  },
+  "MS|LAWRENCE": {
+   "lat": 32.32514,
+   "lng": -89.23284,
+   "radius_mi": 1.81,
+   "ref": "nominatim:node/153470805",
+   "type": "hamlet"
+  },
+  "MT|COLUMBIA FALLS": {
+   "lat": 48.36972,
+   "lng": -114.19158,
+   "radius_mi": 1.63,
+   "ref": "nominatim:relation/142533",
+   "type": "administrative"
+  },
+  "MT|MILLTOWN": {
+   "lat": 46.8713,
+   "lng": -113.88172,
+   "radius_mi": 1.67,
+   "ref": "nominatim:node/150962151",
+   "type": "hamlet"
+  },
+  "NC|BETHEL": {
+   "lat": 35.80831,
+   "lng": -77.37334,
+   "radius_mi": 1.37,
+   "ref": "nominatim:relation/179987",
+   "type": "administrative"
+  },
+  "NC|CANDLER": {
+   "lat": 35.54444,
+   "lng": -82.6838,
+   "radius_mi": 1.78,
+   "ref": "nominatim:node/153894527",
+   "type": "village"
+  },
+  "NC|COLUMBIA": {
+   "lat": 35.91766,
+   "lng": -76.25215,
+   "radius_mi": 1.83,
+   "ref": "nominatim:relation/179725",
+   "type": "administrative"
+  },
+  "NC|DUNN": {
+   "lat": 35.30769,
+   "lng": -78.60933,
+   "radius_mi": 3.64,
+   "ref": "nominatim:relation/180079",
+   "type": "administrative"
+  },
+  "NC|FLAT ROCK": {
+   "lat": 35.27123,
+   "lng": -82.44151,
+   "radius_mi": 3.96,
+   "ref": "nominatim:relation/179006",
+   "type": "administrative"
+  },
+  "NC|HAMPTONVILLE": {
+   "lat": 36.09847,
+   "lng": -80.76035,
+   "radius_mi": 1.78,
+   "ref": "nominatim:node/154164355",
+   "type": "hamlet"
+  },
+  "NC|HAW RIVER": {
+   "lat": 36.09153,
+   "lng": -79.36419,
+   "radius_mi": 2.35,
+   "ref": "nominatim:relation/179965",
+   "type": "administrative"
+  },
+  "NC|LINWOOD": {
+   "lat": 35.75069,
+   "lng": -80.31783,
+   "radius_mi": 1.78,
+   "ref": "nominatim:node/154320145",
+   "type": "hamlet"
+  },
+  "NC|MONROE": {
+   "lat": 34.98543,
+   "lng": -80.54951,
+   "radius_mi": 8.16,
+   "ref": "nominatim:relation/179931",
+   "type": "administrative"
+  },
+  "NC|PLEASANT HILL": {
+   "lat": 36.25736,
+   "lng": -80.88341,
+   "radius_mi": 1.78,
+   "ref": "nominatim:node/154359600",
+   "type": "hamlet"
+  },
+  "NC|SUPPLY": {
+   "lat": 34.01767,
+   "lng": -78.2675,
+   "radius_mi": 1.79,
+   "ref": "nominatim:node/157637668",
+   "type": "hamlet"
+  },
+  "NC|WINNABOW": {
+   "lat": 34.14934,
+   "lng": -78.0936,
+   "radius_mi": 1.79,
+   "ref": "nominatim:node/157556366",
+   "type": "hamlet"
+  },
+  "ND|ALEXANDER": {
+   "lat": 47.84308,
+   "lng": -103.6427,
+   "radius_mi": 1.06,
+   "ref": "nominatim:relation/181431",
+   "type": "administrative"
+  },
+  "ND|GRASSY BUTTE": {
+   "lat": 47.39251,
+   "lng": -103.24797,
+   "radius_mi": 1.67,
+   "ref": "nominatim:node/151364837",
+   "type": "hamlet"
+  },
+  "ND|MANDAN": {
+   "lat": 46.82641,
+   "lng": -100.8897,
+   "radius_mi": 4.9,
+   "ref": "nominatim:relation/181500",
+   "type": "administrative"
+  },
+  "ND|STANLEY": {
+   "lat": 48.31724,
+   "lng": -102.39045,
+   "radius_mi": 2.9,
+   "ref": "nominatim:relation/181468",
+   "type": "administrative"
+  },
+  "NE|JACKSON": {
+   "lat": 42.4483,
+   "lng": -96.56553,
+   "radius_mi": 1.94,
+   "ref": "nominatim:relation/169256",
+   "type": "administrative"
+  },
+  "NE|LINCOLN": {
+   "lat": 40.80889,
+   "lng": -96.70778,
+   "radius_mi": 10.37,
+   "ref": "nominatim:relation/169588",
+   "type": "administrative"
+  },
+  "NE|OMAHA": {
+   "lat": 41.25875,
+   "lng": -95.93838,
+   "radius_mi": 17.78,
+   "ref": "nominatim:relation/169759",
+   "type": "administrative"
+  },
+  "NE|ORD": {
+   "lat": 41.60334,
+   "lng": -98.92621,
+   "radius_mi": 1.54,
+   "ref": "nominatim:relation/169381",
+   "type": "administrative"
+  },
+  "NE|VALLEY": {
+   "lat": 41.31276,
+   "lng": -96.34598,
+   "radius_mi": 2.99,
+   "ref": "nominatim:relation/169253",
+   "type": "administrative"
+  },
+  "NE|WAYNE": {
+   "lat": 42.23032,
+   "lng": -97.01788,
+   "radius_mi": 2.08,
+   "ref": "nominatim:relation/169696",
+   "type": "administrative"
+  },
+  "NE|WOOD RIVER": {
+   "lat": 40.82105,
+   "lng": -98.60062,
+   "radius_mi": 0.92,
+   "ref": "nominatim:relation/169294",
+   "type": "administrative"
+  },
+  "NH|WEST CHESTERFIELD": {
+   "lat": 42.90425,
+   "lng": -72.51564,
+   "radius_mi": 1.71,
+   "ref": "nominatim:node/158860514",
+   "type": "hamlet"
+  },
+  "NJ|DELAWARE": {
+   "lat": 40.89288,
+   "lng": -75.06462,
+   "radius_mi": 1.73,
+   "ref": "nominatim:node/157613160",
+   "type": "hamlet"
+  },
+  "NJ|ELIZABETHPORT": {
+   "lat": 40.6501,
+   "lng": -74.18709,
+   "radius_mi": 1.73,
+   "ref": "nominatim:node/158898130",
+   "type": "hamlet"
+  },
+  "NJ|FAIRFIELD": {
+   "lat": 40.88372,
+   "lng": -74.30687,
+   "radius_mi": 3.24,
+   "ref": "nominatim:relation/170576",
+   "type": "administrative"
+  },
+  "NJ|HAMPTON": {
+   "lat": 40.70704,
+   "lng": -74.956,
+   "radius_mi": 1.46,
+   "ref": "nominatim:relation/170348",
+   "type": "administrative"
+  },
+  "NJ|MONROE TOWNSHIP": {
+   "lat": 40.33576,
+   "lng": -74.43345,
+   "radius_mi": 6.6,
+   "ref": "nominatim:relation/961142",
+   "type": "administrative"
+  },
+  "NM|CASA BLANCA": {
+   "lat": 35.04632,
+   "lng": -107.47139,
+   "radius_mi": 1.79,
+   "ref": "nominatim:node/151589086",
+   "type": "hamlet"
+  },
+  "NM|CLINES CORNERS": {
+   "lat": 35.0095,
+   "lng": -105.66918,
+   "radius_mi": 1.79,
+   "ref": "nominatim:node/151756723",
+   "type": "hamlet"
+  },
+  "NM|PUEBLO OF ACOMA": null,
+  "NM|TINNIE": {
+   "lat": 33.37056,
+   "lng": -105.22637,
+   "radius_mi": 1.8,
+   "ref": "nominatim:node/151438626",
+   "type": "hamlet"
+  },
+  "NV|JEAN": {
+   "lat": 35.77886,
+   "lng": -115.32438,
+   "radius_mi": 1.78,
+   "ref": "nominatim:node/31552217",
+   "type": "hamlet"
+  },
+  "NV|MOAPA": {
+   "lat": 36.66736,
+   "lng": -114.58498,
+   "radius_mi": 1.77,
+   "ref": "nominatim:node/150967243",
+   "type": "village"
+  },
+  "NV|WINNEMUCCA": {
+   "lat": 40.97243,
+   "lng": -117.7348,
+   "radius_mi": 3.24,
+   "ref": "nominatim:relation/170109",
+   "type": "administrative"
+  },
+  "NY|CASTLE CREEK": {
+   "lat": 42.22758,
+   "lng": -75.91825,
+   "radius_mi": 1.72,
+   "ref": "nominatim:node/158646978",
+   "type": "hamlet"
+  },
+  "NY|GANSEVOORT": {
+   "lat": 43.19621,
+   "lng": -73.6514,
+   "radius_mi": 1.71,
+   "ref": "nominatim:node/41879771",
+   "type": "village"
+  },
+  "NY|GLENMONT": {
+   "lat": 42.6048,
+   "lng": -73.76957,
+   "radius_mi": 1.72,
+   "ref": "nominatim:node/158915291",
+   "type": "hamlet"
+  },
+  "NY|HARPURSVILLE": {
+   "lat": 42.17841,
+   "lng": -75.62463,
+   "radius_mi": 1.72,
+   "ref": "nominatim:node/158585962",
+   "type": "village"
+  },
+  "NY|HOGANSBURG": {
+   "lat": 44.97394,
+   "lng": -74.66324,
+   "radius_mi": 1.69,
+   "ref": "nominatim:node/158855514",
+   "type": "village"
+  },
+  "NY|IRVING": {
+   "lat": 42.56756,
+   "lng": -79.11282,
+   "radius_mi": 1.72,
+   "ref": "nominatim:node/157634536",
+   "type": "hamlet"
+  },
+  "NY|LEWIS": {
+   "lat": 44.2752,
+   "lng": -73.56583,
+   "radius_mi": 9.61,
+   "ref": "nominatim:relation/13568909",
+   "type": "administrative"
+  },
+  "NY|NEW HAMPTON": {
+   "lat": 41.40987,
+   "lng": -74.41174,
+   "radius_mi": 1.73,
+   "ref": "nominatim:node/158869038",
+   "type": "village"
+  },
+  "NY|ROCHESTER": {
+   "lat": 43.15729,
+   "lng": -77.61521,
+   "radius_mi": 8.69,
+   "ref": "nominatim:relation/176069",
+   "type": "administrative"
+  },
+  "NY|WEST COXSACKIE": {
+   "lat": 42.36064,
+   "lng": -73.81679,
+   "radius_mi": 1.72,
+   "ref": "nominatim:node/158855941",
+   "type": "hamlet"
+  },
+  "OH|ALVADA": {
+   "lat": 41.05033,
+   "lng": -83.40187,
+   "radius_mi": 1.73,
+   "ref": "nominatim:node/154015665",
+   "type": "hamlet"
+  },
+  "OH|BEDFORD": {
+   "lat": 41.39311,
+   "lng": -81.53651,
+   "radius_mi": 2.31,
+   "ref": "nominatim:relation/182107",
+   "type": "administrative"
+  },
+  "OH|CARROLL": {
+   "lat": 39.79895,
+   "lng": -82.701,
+   "radius_mi": 0.86,
+   "ref": "nominatim:relation/182888",
+   "type": "administrative"
+  },
+  "OH|DELAWARE": {
+   "lat": 40.29867,
+   "lng": -83.06797,
+   "radius_mi": 5.9,
+   "ref": "nominatim:relation/182691",
+   "type": "administrative"
+  },
+  "OH|DIAMOND": {
+   "lat": 41.09895,
+   "lng": -81.02287,
+   "radius_mi": 1.73,
+   "ref": "nominatim:node/153904678",
+   "type": "village"
+  },
+  "OH|DOVER": {
+   "lat": 40.52134,
+   "lng": -81.47415,
+   "radius_mi": 3.58,
+   "ref": "nominatim:relation/182813",
+   "type": "administrative"
+  },
+  "OH|EATON": {
+   "lat": 39.74394,
+   "lng": -84.63649,
+   "radius_mi": 2.95,
+   "ref": "nominatim:relation/182761",
+   "type": "administrative"
+  },
+  "OH|FRANKLIN": {
+   "lat": 39.55895,
+   "lng": -84.30411,
+   "radius_mi": 3.39,
+   "ref": "nominatim:relation/183330",
+   "type": "administrative"
+  },
+  "OH|GENOA": {
+   "lat": 41.51811,
+   "lng": -83.35909,
+   "radius_mi": 1.57,
+   "ref": "nominatim:relation/182518",
+   "type": "administrative"
+  },
+  "OH|HARRISON": {
+   "lat": 39.262,
+   "lng": -84.81848,
+   "radius_mi": 4.05,
+   "ref": "nominatim:relation/183454",
+   "type": "administrative"
+  },
+  "OH|JACKSON": {
+   "lat": 39.05202,
+   "lng": -82.63655,
+   "radius_mi": 4.93,
+   "ref": "nominatim:relation/182935",
+   "type": "administrative"
+  },
+  "OH|LEBANON": {
+   "lat": 39.43534,
+   "lng": -84.20299,
+   "radius_mi": 5.98,
+   "ref": "nominatim:relation/183328",
+   "type": "administrative"
+  },
+  "OH|MADISON": {
+   "lat": 41.77124,
+   "lng": -81.04981,
+   "radius_mi": 2.06,
+   "ref": "nominatim:relation/182666",
+   "type": "administrative"
+  },
+  "OH|MARION": {
+   "lat": 40.58863,
+   "lng": -83.12873,
+   "radius_mi": 4.9,
+   "ref": "nominatim:relation/182942",
+   "type": "administrative"
+  },
+  "OH|MASON": {
+   "lat": 39.36006,
+   "lng": -84.30994,
+   "radius_mi": 4.27,
+   "ref": "nominatim:relation/183326",
+   "type": "administrative"
+  },
+  "OH|MONROE": {
+   "lat": 39.44327,
+   "lng": -84.36337,
+   "radius_mi": 4.55,
+   "ref": "nominatim:relation/181888",
+   "type": "administrative"
+  },
+  "OH|NORTH JACKSON": {
+   "lat": 41.10013,
+   "lng": -80.85717,
+   "radius_mi": 1.73,
+   "ref": "nominatim:node/154177421",
+   "type": "hamlet"
+  },
+  "OH|RICHFIELD": {
+   "lat": 41.23978,
+   "lng": -81.63818,
+   "radius_mi": 3.04,
+   "ref": "nominatim:relation/182641",
+   "type": "administrative"
+  },
+  "OH|SANDUSKY": {
+   "lat": 41.4561,
+   "lng": -82.71158,
+   "radius_mi": 5.6,
+   "ref": "nominatim:relation/182192",
+   "type": "administrative"
+  },
+  "OH|SPRINGFIELD": {
+   "lat": 39.9234,
+   "lng": -83.81014,
+   "radius_mi": 7.06,
+   "ref": "nominatim:relation/182868",
+   "type": "administrative"
+  },
+  "OH|TIFFIN": {
+   "lat": 41.11449,
+   "lng": -83.17795,
+   "radius_mi": 3.4,
+   "ref": "nominatim:relation/182464",
+   "type": "administrative"
+  },
+  "OH|TROY": {
+   "lat": 40.0395,
+   "lng": -84.20328,
+   "radius_mi": 4.46,
+   "ref": "nominatim:relation/182770",
+   "type": "administrative"
+  },
+  "OH|WARREN": {
+   "lat": 41.2368,
+   "lng": -80.81904,
+   "radius_mi": 4.75,
+   "ref": "nominatim:relation/182587",
+   "type": "administrative"
+  },
+  "OK|MARIETTA": {
+   "lat": 33.93704,
+   "lng": -97.11668,
+   "radius_mi": 1.9,
+   "ref": "nominatim:relation/184821",
+   "type": "administrative"
+  },
+  "OK|PRYOR": {
+   "lat": 36.30843,
+   "lng": -95.31691,
+   "radius_mi": 4.39,
+   "ref": "nominatim:relation/8013597",
+   "type": "administrative"
+  },
+  "PA|ASHLAND": {
+   "lat": 40.78175,
+   "lng": -76.34578,
+   "radius_mi": 1.31,
+   "ref": "nominatim:relation/189014",
+   "type": "administrative"
+  },
+  "PA|BETHEL": {
+   "lat": 40.4744,
+   "lng": -76.29177,
+   "radius_mi": 1.74,
+   "ref": "nominatim:node/158536428",
+   "type": "village"
+  },
+  "PA|BLAKESLEE": {
+   "lat": 41.09251,
+   "lng": -75.59267,
+   "radius_mi": 1.73,
+   "ref": "nominatim:node/158634207",
+   "type": "village"
+  },
+  "PA|BREEZEWOOD": {
+   "lat": 39.99901,
+   "lng": -78.24042,
+   "radius_mi": 1.74,
+   "ref": "nominatim:node/158316704",
+   "type": "village"
+  },
+  "PA|BROGUE": {
+   "lat": 39.87235,
+   "lng": -76.48464,
+   "radius_mi": 1.74,
+   "ref": "nominatim:node/158419979",
+   "type": "hamlet"
+  },
+  "PA|CLEARFIELD": {
+   "lat": 41.02728,
+   "lng": -78.43919,
+   "radius_mi": 1.67,
+   "ref": "nominatim:relation/187672",
+   "type": "administrative"
+  },
+  "PA|DONEGAL": {
+   "lat": 40.11257,
+   "lng": -79.38254,
+   "radius_mi": 0.51,
+   "ref": "nominatim:relation/188357",
+   "type": "administrative"
+  },
+  "PA|DRUMS": {
+   "lat": 41.01814,
+   "lng": -75.99493,
+   "radius_mi": 1.73,
+   "ref": "nominatim:node/157639427",
+   "type": "hamlet"
+  },
+  "PA|ETTERS": null,
+  "PA|FEASTERVILLE TREVOSE": {
+   "lat": 40.14841,
+   "lng": -74.99347,
+   "radius_mi": 1.74,
+   "ref": "nominatim:node/9484861996",
+   "type": "village"
+  },
+  "PA|GREENTOWN": {
+   "lat": 41.32176,
+   "lng": -75.30546,
+   "radius_mi": 1.73,
+   "ref": "nominatim:node/158237268",
+   "type": "hamlet"
+  },
+  "PA|JONESTOWN": {
+   "lat": 40.41373,
+   "lng": -76.47835,
+   "radius_mi": 0.9,
+   "ref": "nominatim:relation/188945",
+   "type": "administrative"
+  },
+  "PA|LAKE ARIEL": {
+   "lat": 41.45397,
+   "lng": -75.38268,
+   "radius_mi": 1.73,
+   "ref": "nominatim:node/158299210",
+   "type": "hamlet"
+  },
+  "PA|LANCASTER": {
+   "lat": 40.038,
+   "lng": -76.30567,
+   "radius_mi": 3.65,
+   "ref": "nominatim:relation/3997756",
+   "type": "administrative"
+  },
+  "PA|LEBANON": {
+   "lat": 40.34297,
+   "lng": -76.42338,
+   "radius_mi": 2.15,
+   "ref": "nominatim:relation/187817",
+   "type": "administrative"
+  },
+  "PA|LIBERTY": {
+   "lat": 40.32535,
+   "lng": -79.85616,
+   "radius_mi": 1.28,
+   "ref": "nominatim:relation/187455",
+   "type": "administrative"
+  },
+  "PA|MANHEIM": {
+   "lat": 40.16374,
+   "lng": -76.39524,
+   "radius_mi": 1.22,
+   "ref": "nominatim:relation/188827",
+   "type": "administrative"
+  },
+  "PA|MIDDLEBURY CENTER": {
+   "lat": 41.84368,
+   "lng": -77.27442,
+   "radius_mi": 1.72,
+   "ref": "nominatim:node/158578345",
+   "type": "hamlet"
+  },
+  "PA|MIDDLETOWN": {
+   "lat": 40.17014,
+   "lng": -74.8852,
+   "radius_mi": 4.66,
+   "ref": "nominatim:relation/3506334",
+   "type": "administrative"
+  },
+  "PA|MONROETON": {
+   "lat": 41.71258,
+   "lng": -76.47466,
+   "radius_mi": 1.72,
+   "ref": "nominatim:node/158358579",
+   "type": "hamlet"
+  },
+  "PA|MORRISVILLE": {
+   "lat": 40.20824,
+   "lng": -74.77551,
+   "radius_mi": 1.77,
+   "ref": "nominatim:relation/188515",
+   "type": "administrative"
+  },
+  "PA|NEWBURG": {
+   "lat": 40.8354,
+   "lng": -78.67698,
+   "radius_mi": 1.69,
+   "ref": "nominatim:relation/187678",
+   "type": "administrative"
+  },
+  "PA|PINE GROVE": {
+   "lat": 40.54842,
+   "lng": -76.38468,
+   "radius_mi": 1.36,
+   "ref": "nominatim:relation/187733",
+   "type": "administrative"
+  },
+  "PA|PLAINFIELD": {
+   "lat": 40.20314,
+   "lng": -77.28998,
+   "radius_mi": 1.74,
+   "ref": "nominatim:node/158525889",
+   "type": "village"
+  },
+  "PA|SOMERSET": {
+   "lat": 40.00841,
+   "lng": -79.07808,
+   "radius_mi": 2.48,
+   "ref": "nominatim:relation/189078",
+   "type": "administrative"
+  },
+  "PA|TAFTON": {
+   "lat": 41.40453,
+   "lng": -75.18295,
+   "radius_mi": 1.73,
+   "ref": "nominatim:node/158613893",
+   "type": "hamlet"
+  },
+  "PA|TROY": {
+   "lat": 41.78616,
+   "lng": -76.78739,
+   "radius_mi": 1.11,
+   "ref": "nominatim:relation/188547",
+   "type": "administrative"
+  },
+  "PA|TUNKHANNOCK": {
+   "lat": 41.53852,
+   "lng": -75.94684,
+   "radius_mi": 1.03,
+   "ref": "nominatim:relation/188579",
+   "type": "administrative"
+  },
+  "PA|WARREN": {
+   "lat": 41.84381,
+   "lng": -79.14496,
+   "radius_mi": 2.25,
+   "ref": "nominatim:relation/188015",
+   "type": "administrative"
+  },
+  "PA|WATERFALL": {
+   "lat": 40.12758,
+   "lng": -78.06278,
+   "radius_mi": 1.74,
+   "ref": "nominatim:node/158466029",
+   "type": "hamlet"
+  },
+  "PA|WAYNE": {
+   "lat": 40.04401,
+   "lng": -75.38786,
+   "radius_mi": 3.48,
+   "ref": "nominatim:node/158352805",
+   "type": "town"
+  },
+  "SC|BATESBURG": {
+   "lat": 33.90792,
+   "lng": -81.54733,
+   "radius_mi": 1.8,
+   "ref": "nominatim:node/154377427",
+   "type": "hamlet"
+  },
+  "SC|ELGIN": {
+   "lat": 34.17098,
+   "lng": -80.79425,
+   "radius_mi": 1.19,
+   "ref": "nominatim:relation/193753",
+   "type": "administrative"
+  },
+  "SC|LEESVILLE": {
+   "lat": 33.91653,
+   "lng": -81.51344,
+   "radius_mi": 1.8,
+   "ref": "nominatim:node/154160536",
+   "type": "hamlet"
+  },
+  "SC|ROUND O": {
+   "lat": 32.93712,
+   "lng": -80.54094,
+   "radius_mi": 1.8,
+   "ref": "nominatim:node/154320716",
+   "type": "hamlet"
+  },
+  "SD|HURON": {
+   "lat": 44.36308,
+   "lng": -98.21439,
+   "radius_mi": 4.3,
+   "ref": "nominatim:relation/195122",
+   "type": "administrative"
+  },
+  "SD|SUMMIT": {
+   "lat": 45.30441,
+   "lng": -97.03647,
+   "radius_mi": 0.87,
+   "ref": "nominatim:relation/195097",
+   "type": "administrative"
+  },
+  "TN|ANTIOCH": {
+   "lat": 36.06006,
+   "lng": -86.67222,
+   "radius_mi": 1.78,
+   "ref": "nominatim:node/153526252",
+   "type": "hamlet"
+  },
+  "TN|CEDAR GROVE": {
+   "lat": 36.25172,
+   "lng": -86.52777,
+   "radius_mi": 1.78,
+   "ref": "nominatim:node/153619130",
+   "type": "hamlet"
+  },
+  "TN|DENMARK": {
+   "lat": 35.53285,
+   "lng": -89.00395,
+   "radius_mi": 1.78,
+   "ref": "nominatim:node/153445811",
+   "type": "village"
+  },
+  "TN|HARTFORD": {
+   "lat": 35.81676,
+   "lng": -83.14321,
+   "radius_mi": 1.78,
+   "ref": "nominatim:node/153893094",
+   "type": "suburb"
+  },
+  "TN|HEISKELL": {
+   "lat": 36.08182,
+   "lng": -84.05398,
+   "radius_mi": 1.78,
+   "ref": "nominatim:node/154137253",
+   "type": "suburb"
+  },
+  "TN|HURRICANE MILLS": {
+   "lat": 35.97117,
+   "lng": -87.78197,
+   "radius_mi": 1.78,
+   "ref": "nominatim:node/153432240",
+   "type": "hamlet"
+  },
+  "TN|JOELTON": {
+   "lat": 36.31311,
+   "lng": -86.86528,
+   "radius_mi": 1.77,
+   "ref": "nominatim:node/153633241",
+   "type": "hamlet"
+  },
+  "TN|KODAK": {
+   "lat": 35.97453,
+   "lng": -83.62684,
+   "radius_mi": 1.78,
+   "ref": "nominatim:node/154153352",
+   "type": "suburb"
+  },
+  "TN|PIONEER": {
+   "lat": 36.41758,
+   "lng": -84.3141,
+   "radius_mi": 1.77,
+   "ref": "nominatim:node/154305911",
+   "type": "hamlet"
+  },
+  "TX|CHAPPELL HILL": {
+   "lat": 30.14153,
+   "lng": -96.25672,
+   "radius_mi": 1.83,
+   "ref": "nominatim:node/151561866",
+   "type": "village"
+  },
+  "TX|HANKAMER": {
+   "lat": 29.85828,
+   "lng": -94.62686,
+   "radius_mi": 1.83,
+   "ref": "nominatim:node/151537157",
+   "type": "hamlet"
+  },
+  "TX|LENORAH": {
+   "lat": 32.30456,
+   "lng": -101.87625,
+   "radius_mi": 1.81,
+   "ref": "nominatim:node/151840791",
+   "type": "village"
+  },
+  "TX|MAXWELL": {
+   "lat": 29.8819,
+   "lng": -97.79564,
+   "radius_mi": 1.83,
+   "ref": "nominatim:node/151376626",
+   "type": "village"
+  },
+  "TX|MESQUITE": {
+   "lat": 32.76661,
+   "lng": -96.59947,
+   "radius_mi": 11.44,
+   "ref": "nominatim:relation/6578217",
+   "type": "administrative"
+  },
+  "TX|ORLA": {
+   "lat": 31.82501,
+   "lng": -103.90901,
+   "radius_mi": 1.81,
+   "ref": "nominatim:node/151862952",
+   "type": "village"
+  },
+  "TX|PALMER": {
+   "lat": 32.43125,
+   "lng": -96.66777,
+   "radius_mi": 2.9,
+   "ref": "nominatim:relation/6571667",
+   "type": "administrative"
+  },
+  "TX|ROANS PRAIRIE": {
+   "lat": 30.58365,
+   "lng": -95.94332,
+   "radius_mi": 1.82,
+   "ref": "nominatim:node/151911268",
+   "type": "hamlet"
+  },
+  "TX|SANTA ANNA": {
+   "lat": 31.7413,
+   "lng": -99.3251,
+   "radius_mi": 1.49,
+   "ref": "nominatim:relation/13704783",
+   "type": "administrative"
+  },
+  "TX|WALL": {
+   "lat": 31.37435,
+   "lng": -100.30366,
+   "radius_mi": 1.82,
+   "ref": "nominatim:node/151729282",
+   "type": "village"
+  },
+  "VA|CHESTERFIELD": {
+   "lat": 37.37779,
+   "lng": -77.50467,
+   "radius_mi": 3.53,
+   "ref": "nominatim:node/158368859",
+   "type": "town"
+  },
+  "VA|CLEAR BROOK": {
+   "lat": 39.25649,
+   "lng": -78.09611,
+   "radius_mi": 1.75,
+   "ref": "nominatim:node/158366916",
+   "type": "hamlet"
+  },
+  "VA|CROSS JUNCTION": {
+   "lat": 39.32038,
+   "lng": -78.29334,
+   "radius_mi": 1.75,
+   "ref": "nominatim:node/158342341",
+   "type": "hamlet"
+  },
+  "VA|DOSWELL": {
+   "lat": 37.86014,
+   "lng": -77.46415,
+   "radius_mi": 1.76,
+   "ref": "nominatim:node/158646340",
+   "type": "village"
+  },
+  "VA|DREWRYVILLE": {
+   "lat": 36.71571,
+   "lng": -77.30636,
+   "radius_mi": 1.77,
+   "ref": "nominatim:node/158374986",
+   "type": "hamlet"
+  },
+  "VA|GLADSTONE": {
+   "lat": 37.54681,
+   "lng": -78.84946,
+   "radius_mi": 1.76,
+   "ref": "nominatim:node/158323804",
+   "type": "hamlet"
+  },
+  "VA|GUM SPRING": {
+   "lat": 37.77553,
+   "lng": -77.89681,
+   "radius_mi": 1.76,
+   "ref": "nominatim:node/158545995",
+   "type": "hamlet"
+  },
+  "VA|HENRICO": {
+   "lat": 37.62948,
+   "lng": -77.5189,
+   "radius_mi": 1.76,
+   "ref": "nominatim:node/11919012931",
+   "type": "suburb"
+  },
+  "VA|LAMBSBURG": {
+   "lat": 36.58541,
+   "lng": -80.76118,
+   "radius_mi": 1.77,
+   "ref": "nominatim:node/154077150",
+   "type": "hamlet"
+  },
+  "VA|LANEXA": {
+   "lat": 37.42376,
+   "lng": -76.90108,
+   "radius_mi": 1.76,
+   "ref": "nominatim:node/158223918",
+   "type": "hamlet"
+  },
+  "VA|PROVIDENCE FORGE": {
+   "lat": 37.44243,
+   "lng": -77.04396,
+   "radius_mi": 1.76,
+   "ref": "nominatim:node/158401487",
+   "type": "village"
+  },
+  "VA|QUINTON": {
+   "lat": 37.53279,
+   "lng": -77.11544,
+   "radius_mi": 1.76,
+   "ref": "nominatim:node/158429858",
+   "type": "village"
+  },
+  "VA|RAPHINE": {
+   "lat": 37.93735,
+   "lng": -79.23281,
+   "radius_mi": 1.76,
+   "ref": "nominatim:node/158369241",
+   "type": "hamlet"
+  },
+  "VA|ROCKVILLE": {
+   "lat": 37.72598,
+   "lng": -77.67832,
+   "radius_mi": 1.76,
+   "ref": "nominatim:node/158521098",
+   "type": "village"
+  },
+  "VA|ROSEDALE": {
+   "lat": 36.95928,
+   "lng": -81.93124,
+   "radius_mi": 1.77,
+   "ref": "nominatim:node/154210353",
+   "type": "hamlet"
+  },
+  "VA|RUTHER GLEN": {
+   "lat": 37.94088,
+   "lng": -77.46186,
+   "radius_mi": 1.76,
+   "ref": "nominatim:node/158349522",
+   "type": "village"
+  },
+  "VA|SKIPPERS": {
+   "lat": 36.61182,
+   "lng": -77.54665,
+   "radius_mi": 1.77,
+   "ref": "nominatim:node/158259390",
+   "type": "hamlet"
+  },
+  "VA|TOWNSEND": {
+   "lat": 37.18498,
+   "lng": -75.95847,
+   "radius_mi": 1.77,
+   "ref": "nominatim:node/158636055",
+   "type": "hamlet"
+  },
+  "VA|TROY": {
+   "lat": 37.95097,
+   "lng": -78.24639,
+   "radius_mi": 1.76,
+   "ref": "nominatim:node/158535910",
+   "type": "hamlet"
+  },
+  "VA|WOODFORD": {
+   "lat": 38.11319,
+   "lng": -77.40887,
+   "radius_mi": 1.76,
+   "ref": "nominatim:node/158632672",
+   "type": "hamlet"
+  },
+  "WI|ADAMS": {
+   "lat": 43.95594,
+   "lng": -89.81755,
+   "radius_mi": 1.43,
+   "ref": "nominatim:relation/242817",
+   "type": "administrative"
+  },
+  "WI|BEAR CREEK": {
+   "lat": 44.53027,
+   "lng": -88.72724,
+   "radius_mi": 0.73,
+   "ref": "nominatim:relation/251953",
+   "type": "administrative"
+  },
+  "WI|BELMONT": {
+   "lat": 42.73842,
+   "lng": -90.33417,
+   "radius_mi": 1.01,
+   "ref": "nominatim:relation/251912",
+   "type": "administrative"
+  },
+  "WI|BERLIN": {
+   "lat": 43.96843,
+   "lng": -88.94662,
+   "radius_mi": 2.41,
+   "ref": "nominatim:relation/251729",
+   "type": "administrative"
+  },
+  "WI|BIG BEND": {
+   "lat": 42.8814,
+   "lng": -88.20676,
+   "radius_mi": 2.74,
+   "ref": "nominatim:relation/251338",
+   "type": "administrative"
+  },
+  "WI|BRISTOL": {
+   "lat": 42.55891,
+   "lng": -88.04925,
+   "radius_mi": 5.27,
+   "ref": "nominatim:relation/5695335",
+   "type": "administrative"
+  },
+  "WI|BUTLER": {
+   "lat": 43.10584,
+   "lng": -88.06953,
+   "radius_mi": 0.95,
+   "ref": "nominatim:relation/244309",
+   "type": "administrative"
+  },
+  "WI|CAMERON": {
+   "lat": 45.40857,
+   "lng": -91.74406,
+   "radius_mi": 1.77,
+   "ref": "nominatim:relation/251782",
+   "type": "administrative"
+  },
+  "WI|COLGATE": {
+   "lat": 43.19283,
+   "lng": -88.20677,
+   "radius_mi": 1.71,
+   "ref": "nominatim:node/153780462",
+   "type": "hamlet"
+  },
+  "WI|FRANKSVILLE": {
+   "lat": 42.76002,
+   "lng": -87.91341,
+   "radius_mi": 1.71,
+   "ref": "nominatim:node/153497629",
+   "type": "hamlet"
+  },
+  "WI|FREMONT": {
+   "lat": 44.26076,
+   "lng": -88.86569,
+   "radius_mi": 1.83,
+   "ref": "nominatim:relation/251608",
+   "type": "administrative"
+  },
+  "WI|FRIENDSHIP": {
+   "lat": 43.97166,
+   "lng": -89.81618,
+   "radius_mi": 1.13,
+   "ref": "nominatim:relation/242818",
+   "type": "administrative"
+  },
+  "WI|HARTLAND": {
+   "lat": 43.10501,
+   "lng": -88.34204,
+   "radius_mi": 2.51,
+   "ref": "nominatim:relation/251873",
+   "type": "administrative"
+  },
+  "WI|JEFFERSON": {
+   "lat": 43.00556,
+   "lng": -88.80733,
+   "radius_mi": 2.22,
+   "ref": "nominatim:relation/251617",
+   "type": "administrative"
+  },
+  "WI|LARSEN": {
+   "lat": 44.19165,
+   "lng": -88.624,
+   "radius_mi": 1.7,
+   "ref": "nominatim:node/153633859",
+   "type": "hamlet"
+  },
+  "WI|MARSHALL": {
+   "lat": 43.1677,
+   "lng": -89.06433,
+   "radius_mi": 1.94,
+   "ref": "nominatim:relation/251451",
+   "type": "administrative"
+  },
+  "WI|MARSHFIELD": {
+   "lat": 44.66623,
+   "lng": -90.17403,
+   "radius_mi": 3.78,
+   "ref": "nominatim:relation/251841",
+   "type": "administrative"
+  },
+  "WI|MILTON": {
+   "lat": 42.77536,
+   "lng": -88.939,
+   "radius_mi": 2.35,
+   "ref": "nominatim:relation/252007",
+   "type": "administrative"
+  },
+  "WI|MONROE": {
+   "lat": 42.60183,
+   "lng": -89.63924,
+   "radius_mi": 3.73,
+   "ref": "nominatim:relation/22660888",
+   "type": "town"
+  },
+  "WI|OSCEOLA": {
+   "lat": 45.32115,
+   "lng": -92.70549,
+   "radius_mi": 2.67,
+   "ref": "nominatim:relation/251531",
+   "type": "administrative"
+  },
+  "WI|PLOVER": {
+   "lat": 44.45636,
+   "lng": -89.54401,
+   "radius_mi": 3.96,
+   "ref": "nominatim:relation/251549",
+   "type": "administrative"
+  },
+  "WI|PLYMOUTH": {
+   "lat": 43.74861,
+   "lng": -87.97704,
+   "radius_mi": 3.55,
+   "ref": "nominatim:relation/251939",
+   "type": "administrative"
+  },
+  "WI|PULASKI": {
+   "lat": 44.67222,
+   "lng": -88.2426,
+   "radius_mi": 1.71,
+   "ref": "nominatim:relation/251495",
+   "type": "administrative"
+  },
+  "WI|RICHFIELD": {
+   "lat": 43.25612,
+   "lng": -88.19398,
+   "radius_mi": 6.95,
+   "ref": "nominatim:relation/5544051",
+   "type": "administrative"
+  },
+  "WI|SEYMOUR": {
+   "lat": 44.54291,
+   "lng": -88.31272,
+   "radius_mi": 5.56,
+   "ref": "nominatim:relation/3639072",
+   "type": "administrative"
+  },
+  "WI|STANLEY": {
+   "lat": 44.96013,
+   "lng": -90.9375,
+   "radius_mi": 1.94,
+   "ref": "nominatim:relation/251899",
+   "type": "administrative"
+  },
+  "WI|TURTLE LAKE": {
+   "lat": 45.3938,
+   "lng": -92.1423,
+   "radius_mi": 1.89,
+   "ref": "nominatim:relation/251787",
+   "type": "administrative"
+  },
+  "WI|WILSON": {
+   "lat": 44.95343,
+   "lng": -92.17379,
+   "radius_mi": 1.54,
+   "ref": "nominatim:relation/251558",
+   "type": "administrative"
+  },
+  "WV|IVYDALE": {
+   "lat": 38.3101,
+   "lng": -81.70457,
+   "radius_mi": 1.76,
+   "ref": "nominatim:node/154141217",
+   "type": "hamlet"
+  },
+  "WV|KEARNEYSVILLE": {
+   "lat": 39.38816,
+   "lng": -77.88555,
+   "radius_mi": 1.75,
+   "ref": "nominatim:node/158604886",
+   "type": "hamlet"
+  },
+  "WV|MT NEBO": {
+   "lat": 39.6023,
+   "lng": -79.70783,
+   "radius_mi": 1.74,
+   "ref": "nominatim:node/157572928",
+   "type": "hamlet"
+  },
+  "WV|TEAYS": {
+   "lat": 38.44176,
+   "lng": -81.95291,
+   "radius_mi": 0.88,
+   "ref": "nominatim:node/154347216",
+   "type": "locality"
+  }
+ }
+}
