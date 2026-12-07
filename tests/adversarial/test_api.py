@@ -5,7 +5,10 @@ import json
 import pytest
 from rest_framework.test import APIClient
 
+from apps.planner import errors
+from apps.planner.locations import resolve_location
 from engine import boundary
+from engine.geo import haversine_miles
 from tests.support.planner import add_place
 
 pytestmark = [pytest.mark.adversarial, pytest.mark.django_db]
@@ -94,3 +97,14 @@ def test_api4_coordinates_must_be_finite_json_numbers(corridor, provider, raw):
     assert response.status_code in (400, 422)
     assert response.json()["code"] in ("invalid_json", "validation_error")
     assert provider.calls == 0
+
+
+def test_api1_named_place_just_offshore_is_moved_onto_land(db):
+    # The coarse outline puts some coastal towns' Census points up to 1.2 miles out to sea.
+    add_place("1799990", "Shoreline", -87.60, lat=41.88, state="IL")
+    add_place("1799991", "Offshore", -87.40, lat=41.88, state="IL")
+    moved = resolve_location("Shoreline, IL", "start")
+    assert boundary.contains(moved.lat, moved.lng)
+    assert haversine_miles(41.88, -87.60, moved.lat, moved.lng) < 1.0
+    with pytest.raises(errors.LocationOutsideUsa):
+        resolve_location("Offshore, IL", "start")
