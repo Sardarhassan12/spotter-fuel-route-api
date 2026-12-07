@@ -6,6 +6,8 @@ from pathlib import Path
 import pytest
 from django.core.management import call_command
 
+pytest_plugins = ["tests.support.planner"]
+
 FIXTURES = Path(__file__).parent / "fixtures"
 SAMPLE_CSV = Path(__file__).resolve().parents[1] / "data" / "sample" / "stations_sample.csv"
 PRICE_HEADER = "OPIS Truckstop ID,Truckstop Name,Address,City,State,Rack ID,Retail Price\n"
