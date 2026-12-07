@@ -21,7 +21,6 @@ class RequestIdMiddleware:
     def __call__(self, request: HttpRequest) -> HttpResponse:
         incoming = request.headers.get(self.header, "")
         request_id = incoming if _SAFE_REQUEST_ID.match(incoming) else f"req_{secrets.token_hex(8)}"
-        request.request_id = request_id  # type: ignore[attr-defined]
         token = bind_request_id(request_id)
         try:
             response = self.get_response(request)
