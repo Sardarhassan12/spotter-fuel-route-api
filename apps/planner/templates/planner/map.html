@@ -1,0 +1,45 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Fuel plan: {{ start_label }} to {{ finish_label }}</title>
+  <link rel="stylesheet" href="{% static 'planner/vendor/leaflet/leaflet.css' %}" nonce="{{ csp_nonce }}">
+  <link rel="stylesheet" href="{% static 'planner/map.css' %}" nonce="{{ csp_nonce }}">
+</head>
+<body>
+  <main class="layout">
+    <section class="summary" aria-labelledby="title">
+      <h1 id="title">{{ start_label }} to {{ finish_label }}</h1>
+      {% if problem %}
+        <p class="problem" role="alert">{{ problem }}</p>
+      {% else %}
+        <p class="totals">
+          {{ distance_miles }} mi &middot; {{ stops|length }} stop{{ stops|length|pluralize }}
+          &middot; fuel bought <strong>${{ fuel_cost }}</strong>
+          &middot; trip fuel ${{ trip_fuel_cost }}
+        </p>
+      {% endif %}
+      <ol class="stops">
+        {% for stop in stops %}
+          <li>
+            <span class="name">{{ stop.station.name }}</span>
+            <span class="place">{{ stop.station.city }}, {{ stop.station.state }} &middot; mile {{ stop.mile_marker }}</span>
+            <span class="buy">{{ stop.gallons }} gal at ${{ stop.price_per_gallon }} = ${{ stop.cost }}</span>
+          </li>
+        {% endfor %}
+      </ol>
+      {% for gap in gaps %}
+        <p class="gap">No reachable station between mile {{ gap.from_mile }} and mile {{ gap.to_mile }}.</p>
+      {% endfor %}
+      <p class="note">Stations are placed at their city's position, so markers show where the stop meets the route.</p>
+    </section>
+    <div id="map" class="map" role="img" aria-label="Route map with numbered fuel stops"></div>
+  </main>
+  <footer class="attribution">{{ attribution }}</footer>
+  {{ map_data|json_script:"map-data" }}
+  <script src="{% static 'planner/vendor/leaflet/leaflet.js' %}" nonce="{{ csp_nonce }}"></script>
+  <script src="{% static 'planner/map.js' %}" nonce="{{ csp_nonce }}"></script>
+</body>
+</html>
