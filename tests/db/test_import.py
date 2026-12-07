@@ -118,3 +118,11 @@ def test_import_command_needs_the_gazetteer(tmp_path):
         call_command("import_stations", str(SAMPLE_CSV))
     with pytest.raises(CommandError, match="not found"):
         call_command("import_stations", str(tmp_path / "missing.csv"))
+
+
+def test_offline_relocation_reapplies_cached_answers_without_network(small_gazetteer, price_file):
+    import_stations(price_file(*ROWS), EMPTY_CACHE)
+    out = io.StringIO()
+    call_command("resolve_localities", offline=True, stdout=out)
+    assert "Localities by confidence:" in out.getvalue()
+    assert Locality.objects.get(name_key="BIG CABIN").confidence == "high"
