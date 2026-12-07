@@ -24,6 +24,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "rest_framework",
     "apps.stations",
+    "apps.planner",
 ]
 
 MIDDLEWARE = [
@@ -105,6 +106,10 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [],
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "UNAUTHENTICATED_USER": None,
+    "DEFAULT_PARSER_CLASSES": ["apps.planner.api.parsers.StrictJSONParser"],
+    "DEFAULT_PERMISSION_CLASSES": ["apps.planner.api.permissions.OptionalApiKey"],
+    "DEFAULT_THROTTLE_RATES": {"plans": env.str("THROTTLE_PLANS", default="30/min")},
+    "EXCEPTION_HANDLER": "apps.planner.api.errors.problem_exception_handler",
 }
 
 LOG_LEVEL = env.str("LOG_LEVEL", default="INFO")
@@ -152,4 +157,29 @@ ROUTING = {
     # Our own ceiling, below the ORS free tier (40 a minute, 2,000 a day).
     "BUDGET_PER_MINUTE": env.int("ORS_BUDGET_PER_MINUTE", default=35),
     "BUDGET_PER_DAY": env.int("ORS_BUDGET_PER_DAY", default=1900),
+}
+
+FUEL = {
+    "MAX_RANGE_MILES": env.int("VEHICLE_MAX_RANGE_MILES", default=500),
+    "MPG": env.int("VEHICLE_MPG", default=10),
+    "DEFAULT_START_FUEL_MILES": env.int("DEFAULT_START_FUEL_MILES", default=500),
+    # Arrive with this much left; 0 matches "range 500", 50 is a realistic margin.
+    "RESERVE_MILES": env.int("RESERVE_MILES", default=0),
+    "CORRIDOR_BASE_MILES": env.float("CORRIDOR_BASE_MILES", default=2.0),
+    "CORRIDOR_MAX_UNCERTAINTY_MILES": env.float("CORRIDOR_MAX_UNCERTAINTY_MILES", default=10.0),
+    "POSITION_MARGIN_CAP_MILES": env.float("POSITION_MARGIN_CAP_MILES", default=10.0),
+    "PASS_SPLIT_MILES": env.float("PASS_SPLIT_MILES", default=20.0),
+    "STOP_CONFIDENCE_MIN": env.str("STOP_CONFIDENCE_MIN", default="medium"),
+    "COORD_PRECISION": 2,
+    "GEOMETRY_SIMPLIFY_DEGREES": env.float("GEOMETRY_SIMPLIFY_DEGREES", default=0.0005),
+    "OUTSIDE_USA_WARN_MILES": 2.0,
+}
+
+PLANNER = {
+    # Falls back to SECRET_KEY; a separate key lets plan ids survive a secret rotation.
+    "PLAN_ID_SECRET": env.str("PLAN_ID_SECRET", default=""),
+    "API_KEYS": env.list("API_KEYS", default=[]),
+    "ROUTE_CACHE_TTL": env.int("ROUTE_CACHE_TTL_SECONDS", default=86_400),
+    "PLAN_CACHE_TTL": env.int("PLAN_CACHE_TTL_SECONDS", default=86_400),
+    "MAP_TOKEN_MAX_AGE": env.int("MAP_TOKEN_MAX_AGE_SECONDS", default=7 * 86_400),
 }
