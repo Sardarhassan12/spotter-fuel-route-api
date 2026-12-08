@@ -61,6 +61,14 @@ def foreign_many(lat: ArrayLike, lng: ArrayLike) -> NDArray[np.bool_]:
     return foreign
 
 
+def distance_to_edge_miles(lat: float, lng: float) -> float:
+    """Approximate distance from a point to the outline's edge (coast or border)."""
+    degrees = float(_outline().boundary.distance(shapely.Point(lng, lat)))
+    # A degree of longitude is shorter than one of latitude; cos(lat) keeps this an
+    # underestimate, which is the safe side for "far enough inland".
+    return degrees * 69.0 * float(np.cos(np.radians(lat)))
+
+
 def nearest_inside(lat: float, lng: float) -> tuple[float, float, float]:
     """A point just inside the outline closest to (lat, lng), and its distance in miles.
 

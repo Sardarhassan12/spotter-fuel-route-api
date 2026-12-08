@@ -132,6 +132,7 @@ def zero_distance(context: PlanContext, point: LatLng) -> dict[str, Any]:
             "polyline": encode_polyline(np.array([[point.lat, point.lng]] * 2)),
             "bbox": [*coordinates[0], *coordinates[0]],
             "outside_usa_miles": 0.0,
+            "via_points": [],
         },
         "fuel_stops": [],
         "totals": {
@@ -172,10 +173,15 @@ def route_summary(view: RouteView) -> dict[str, Any]:
             round(float(lat.max()), GEOMETRY_DIGITS),
         ],
         "outside_usa_miles": round(view.line.outside_us_miles, 1),
+        "via_points": [
+            [round(p.lng, GEOMETRY_DIGITS), round(p.lat, GEOMETRY_DIGITS)] for p in view.lookup.via
+        ],
     }
 
 
-def no_feasible_plan(context: PlanContext, view: RouteView, gaps: list[Gap]) -> errors.Problem:
+def no_feasible_plan(
+    context: PlanContext, view: RouteView, gaps: list[Gap], warnings: list[str]
+) -> errors.Problem:
     first = gaps[0]
     more = f" and {len(gaps) - 1} more stretch(es)" if len(gaps) > 1 else ""
     return errors.NoFeasiblePlan(
@@ -192,9 +198,31 @@ def no_feasible_plan(context: PlanContext, view: RouteView, gaps: list[Gap]) -> 
         ],
         route=route_summary(view),
         map_url=context.map_url,
-        warnings=[],
+        warnings=warnings,
         attribution=view.provider.attribution,
+        meta=_problem_meta(view),
     )
+
+
+def route_leaves_usa(context: PlanContext, view: RouteView, warnings: list[str]) -> errors.Problem:
+    miles = view.line.outside_us_miles
+    return errors.RouteLeavesUsa(
+        f"The driving route runs {miles:.0f} miles through Canada or Mexico and no US-only "
+        "route was found; the price file only covers US stations. Try a start or finish "
+        "further from the border.",
+        route=route_summary(view),
+        warnings=warnings,
+        attribution=view.provider.attribution,
+        meta=_problem_meta(view),
+    )
+
+
+def _problem_meta(view: RouteView) -> dict[str, Any]:
+    return {
+        "provider": view.provider.name,
+        "routing_api_calls": view.lookup.upstream_calls,
+        "cache_hit": view.lookup.cache_hit,
+    }
 
 
 def insufficient_start_fuel(

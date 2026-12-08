@@ -172,7 +172,10 @@ FUEL = {
     "STOP_CONFIDENCE_MIN": env.str("STOP_CONFIDENCE_MIN", default="medium"),
     "COORD_PRECISION": 2,
     "GEOMETRY_SIMPLIFY_DEGREES": env.float("GEOMETRY_SIMPLIFY_DEGREES", default=0.0005),
-    "OUTSIDE_USA_WARN_MILES": 2.0,
+    # Miles in Canada or Mexico before a route counts as leaving the US. Above the
+    # border outline's error at river crossings (Detroit, Niagara, El Paso), far below
+    # a real shortcut abroad (Ontario is about 230 miles).
+    "OUTSIDE_USA_WARN_MILES": 10.0,
 }
 
 PLANNER = {

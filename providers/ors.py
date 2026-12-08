@@ -1,6 +1,7 @@
 """OpenRouteService directions via api.heigit.org (the old host was retired in 2026)."""
 
 import logging
+from collections.abc import Sequence
 from typing import Any
 
 import httpx
@@ -43,12 +44,13 @@ class OpenRouteServiceProvider:
         self._snap_radius_m = snap_radius_m
         self._avoid_borders = avoid_borders
 
-    def route(self, start: LatLng, finish: LatLng) -> Route:
+    def route(self, start: LatLng, finish: LatLng, via: Sequence[LatLng] = ()) -> Route:
+        points = [start, *via, finish]
         body: dict[str, Any] = {
             # ORS takes [lng, lat]; the conversion happens here and nowhere else.
-            "coordinates": [[start.lng, start.lat], [finish.lng, finish.lat]],
+            "coordinates": [[p.lng, p.lat] for p in points],
             # Never -1 (unlimited): an Atlantic point once snapped 496 km onto land.
-            "radiuses": [self._snap_radius_m, self._snap_radius_m],
+            "radiuses": [self._snap_radius_m] * len(points),
             "instructions": False,
         }
         if self._avoid_borders:

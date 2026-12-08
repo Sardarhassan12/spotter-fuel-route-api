@@ -67,6 +67,10 @@ class RouteTooLong(Problem):
     status, code, title = 422, "route_too_long", "Route is longer than the provider allows"
 
 
+class RouteLeavesUsa(Problem):
+    status, code, title = 422, "route_leaves_usa", "Route leaves the USA"
+
+
 class InsufficientStartFuel(Problem):
     status, code, title = 422, "insufficient_start_fuel", "Starting fuel cannot reach a station"
 

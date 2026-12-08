@@ -192,3 +192,26 @@ def test_key_selects_ors_and_explicit_osrm_is_not_flagged():
     assert choose_provider({**CONFIG, "ORS_API_KEY": "k"}, "a").provider.name == "openrouteservice"
     explicit = choose_provider({**CONFIG, "PROVIDER": "osrm"}, "a")
     assert (explicit.provider.name, explicit.warnings) == ("osrm", ())
+
+
+TULSA = LatLng(36.15, -95.99)
+
+
+@respx.mock
+def test_osrm_routes_through_via_points_in_order(osrm):
+    route = respx.get(url__startswith=f"{OSRM_BASE}/route/v1/driving/").mock(
+        return_value=httpx.Response(200, json=OSRM_OK)
+    )
+    osrm.route(CHICAGO, DALLAS, via=(TULSA,))
+    request = route.calls.last.request
+    assert "-87.63,41.88;-95.99,36.15;-96.8,32.78" in request.url.path
+    assert request.url.params["radiuses"] == "10000;10000;10000"
+
+
+@respx.mock
+def test_ors_routes_through_via_points_in_order(ors):
+    route = respx.post(ORS_URL).mock(return_value=httpx.Response(200, json=ORS_OK))
+    ors.route(CHICAGO, DALLAS, via=(TULSA,))
+    body = json.loads(route.calls.last.request.read())
+    assert body["coordinates"] == [[-87.63, 41.88], [-95.99, 36.15], [-96.8, 32.78]]
+    assert body["radiuses"] == [10_000] * 3

@@ -1,5 +1,6 @@
 """What the planner needs from a routing service, independent of the vendor."""
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Protocol
 
@@ -25,6 +26,9 @@ class RoutingProvider(Protocol):
     name: str
     attribution: str
 
-    def route(self, start: LatLng, finish: LatLng) -> Route:
-        """One routing call. Raises a providers.errors.ProviderError subclass on failure."""
+    def route(self, start: LatLng, finish: LatLng, via: Sequence[LatLng] = ()) -> Route:
+        """One routing call, through any via points in order.
+
+        Raises a providers.errors.ProviderError subclass on failure.
+        """
         ...

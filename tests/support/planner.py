@@ -4,8 +4,10 @@ A small synthetic corridor across Kansas (five stations, one price each) and a f
 routing provider that draws a straight line and counts its calls.
 """
 
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from decimal import Decimal
+from itertools import pairwise
 
 import numpy as np
 import pytest
@@ -31,20 +33,25 @@ STATIONS = [
 
 
 class FakeProvider:
+    """Straight lines through the start, any via points and the finish."""
+
     name = "fake"
     attribution = "Routing: fake | Map data © OpenStreetMap contributors"
 
     def __init__(self) -> None:
         self.calls = 0
+        self.vias: list[tuple[LatLng, ...]] = []
         self.error: Exception | None = None
 
-    def route(self, start: LatLng, finish: LatLng) -> Route:
+    def route(self, start: LatLng, finish: LatLng, via: Sequence[LatLng] = ()) -> Route:
         self.calls += 1
+        self.vias.append(tuple(via))
         if self.error is not None:
             raise self.error
-        lat = np.linspace(start.lat, finish.lat, 60)
-        lng = np.linspace(start.lng, finish.lng, 60)
-        miles = haversine_miles(start.lat, start.lng, finish.lat, finish.lng)
+        points = [start, *via, finish]
+        lat = np.concatenate([np.linspace(p.lat, q.lat, 60) for p, q in pairwise(points)])
+        lng = np.concatenate([np.linspace(p.lng, q.lng, 60) for p, q in pairwise(points)])
+        miles = sum(haversine_miles(p.lat, p.lng, q.lat, q.lng) for p, q in pairwise(points))
         return Route(lat=lat, lng=lng, distance_miles=miles, duration_hours=miles / 60)
 
 

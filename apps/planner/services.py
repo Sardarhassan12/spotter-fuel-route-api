@@ -21,16 +21,18 @@ from django.utils.crypto import salted_hmac
 
 from apps.planner import errors, map_tokens, presenters
 from apps.planner.locations import Location, resolve_location
-from apps.planner.route_cache import cached_route
+from apps.planner.route_cache import FetchedRoute, cached_route, consume_budget
 from apps.stations import index as station_index
 from apps.stations.index import StationIndex
 from common.timing import StageTimer
+from engine import border
 from engine import errors as engine_errors
 from engine.corridor import CorridorHit, RouteLine, build_route_line, find_hits
 from engine.domain import StopOption, VehicleProfile
 from engine.optimizer import plan_fuel_stops
+from providers.errors import ProviderError
 from providers.factory import ProviderChoice, choose_provider
-from providers.ports import LatLng, Route
+from providers.ports import LatLng, Route, RoutingProvider
 
 logger = logging.getLogger(__name__)
 
@@ -170,33 +172,35 @@ def _compute(trip: Trip, plan_id: str, index: StationIndex, timer: StageTimer) -
         return presenters.zero_distance(context, a)
 
     choice = _provider()
+    config = {**settings.ROUTING, "ROUTE_CACHE_TTL": settings.PLANNER["ROUTE_CACHE_TTL"]}
     with timer.stage("route"):
         lookup = cached_route(
-            choice.provider.name,
-            a,
-            b,
-            lambda: _simplified(choice.provider.route(a, b)),
-            {**settings.ROUTING, "ROUTE_CACHE_TTL": settings.PLANNER["ROUTE_CACHE_TTL"]},
+            choice.provider.name, a, b, lambda: _fetch_route(choice.provider, a, b, config), config
         )
     route = lookup.route
     warnings = list(choice.warnings)
+    if lookup.via:
+        warnings.append("route_rerouted_inside_usa")
 
     with timer.stage("corridor"):
         line = build_route_line(route.lat, route.lng, route.distance_miles)
         hits = _eligible_hits(line, index, trip.corridor_miles)
         options_hits = cheapest_per_mile(hits, index)
         options = [_stop_option(hit, index) for hit in options_hits]
-    if line.outside_us_miles > fuel["OUTSIDE_USA_WARN_MILES"]:
-        warnings.append("route_outside_usa")
 
     route_view = presenters.RouteView(route, line, choice.provider, lookup)
+    if _leaves_usa(line):
+        # Stations abroad are not in the price file and fuel bought there is not
+        # comparable, so a plan through Canada or Mexico is not one we can stand behind.
+        warnings.append("route_outside_usa")
+        raise presenters.route_leaves_usa(context, route_view, warnings)
     with timer.stage("optimize"):
         try:
             purchases = plan_fuel_stops(
                 options, route.distance_miles, vehicle, trip.start_fuel_miles
             )
         except engine_errors.NoFeasiblePlan as exc:
-            raise presenters.no_feasible_plan(context, route_view, exc.gaps) from exc
+            raise presenters.no_feasible_plan(context, route_view, exc.gaps, warnings) from exc
         except engine_errors.InsufficientStartFuel as exc:
             first = options_hits[exc.option_index]
             raise presenters.insufficient_start_fuel(
@@ -211,6 +215,39 @@ def _compute(trip: Trip, plan_id: str, index: StationIndex, timer: StageTimer) -
         corridor_hits=hits,
         warnings=warnings,
     )
+
+
+def _leaves_usa(line: RouteLine) -> bool:
+    limit: float = settings.FUEL["OUTSIDE_USA_WARN_MILES"]
+    return line.outside_us_miles > limit
+
+
+def _fetch_route(
+    provider: RoutingProvider, a: LatLng, b: LatLng, config: dict[str, Any]
+) -> FetchedRoute:
+    """One routing call, plus one more through a US waypoint if the route leaves the US.
+
+    Never more than two calls. The second is kept only if it spends fewer miles abroad;
+    either way the caller sees how many calls were made.
+    """
+    first = _simplified(provider.route(a, b))
+    line = build_route_line(first.lat, first.lng, first.distance_miles)
+    if not _leaves_usa(line):
+        return FetchedRoute(first)
+    waypoint = border.bypass_waypoint(line)
+    if waypoint is None:
+        return FetchedRoute(first)
+    via = LatLng(round(waypoint[0], 4), round(waypoint[1], 4))
+    consume_budget(config)
+    try:
+        second = _simplified(provider.route(a, b, via=(via,)))
+    except ProviderError as exc:
+        logger.warning("border detour failed", extra={"error": type(exc).__name__})
+        return FetchedRoute(first, calls=2)
+    second_line = build_route_line(second.lat, second.lng, second.distance_miles)
+    if second_line.outside_us_miles < line.outside_us_miles:
+        return FetchedRoute(second, calls=2, via=(via,))
+    return FetchedRoute(first, calls=2)
 
 
 def _eligible_hits(
