@@ -9,9 +9,9 @@ from hypothesis import strategies as st
 
 from engine.domain import StopOption, VehicleProfile
 from engine.errors import InsufficientStartFuel, NoFeasiblePlan
-from engine.greedy import greedy_plan
 from engine.optimizer import plan_fuel_stops
 from tests.oracles import lp_optimum
+from tests.support.greedy import greedy_plan
 
 VEHICLE = VehicleProfile(max_range_miles=500, mpg=10)
 
