@@ -28,13 +28,17 @@ class RouteLine:
     # Cumulative miles, scaled so the last point equals the provider's distance: stops
     # and totals then agree with what the routing provider reports.
     miles: NDArray[np.float64]
+    # On US land: only these points can have station candidates.
     inside_us: NDArray[np.bool_]
+    # In Canada or Mexico. Water (bridges, causeways) is neither, so it never counts.
+    foreign: NDArray[np.bool_]
 
     @property
     def outside_us_miles(self) -> float:
+        """Miles driven in another country, not over US water."""
         step = np.diff(self.miles)
-        both_outside = ~self.inside_us[:-1] & ~self.inside_us[1:]
-        return float(step[both_outside].sum())
+        both_foreign = self.foreign[:-1] & self.foreign[1:]
+        return float(step[both_foreign].sum())
 
 
 @dataclass(frozen=True, slots=True)
@@ -55,6 +59,7 @@ def build_route_line(
         lng=dense_lng,
         miles=cumulative * scale,
         inside_us=boundary.contains_many(dense_lat, dense_lng),
+        foreign=boundary.foreign_many(dense_lat, dense_lng),
     )
 
 

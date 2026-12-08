@@ -2,6 +2,10 @@
 
 A lat/lng box admits Toronto, Monterrey, the Atlantic and Lake Michigan; this outline
 rejects them and keeps edge cases such as Point Roberts, Key West and Eastport.
+
+The outline is land only, so a bridge over the Bay, the Keys or New York harbour is
+"outside" it without leaving the country. Foreign is therefore a second, explicit test:
+outside the US outline and inside Canada or Mexico (Natural Earth 1:50M, public domain).
 """
 
 import json
@@ -17,15 +21,26 @@ from numpy.typing import ArrayLike, NDArray
 from engine.geo import haversine_miles
 
 _SHORE_STEP_DEGREES = 0.0005
-OUTLINE_FILE = Path(__file__).resolve().parents[1] / "data" / "reference" / "conus_5m.geojson"
+REFERENCE_DIR = Path(__file__).resolve().parents[1] / "data" / "reference"
+OUTLINE_FILE = REFERENCE_DIR / "conus_5m.geojson"
+NEIGHBOURS_FILE = REFERENCE_DIR / "neighbours_50m.geojson"
+
+
+def _load(path: Path) -> Any:
+    document = json.loads(path.read_text(encoding="utf-8"))
+    geometry = shapely.geometry.shape(document.get("geometry", document))
+    shapely.prepare(geometry)
+    return geometry
 
 
 @cache
 def _outline() -> Any:
-    document = json.loads(OUTLINE_FILE.read_text(encoding="utf-8"))
-    geometry = shapely.geometry.shape(document)
-    shapely.prepare(geometry)
-    return geometry
+    return _load(OUTLINE_FILE)
+
+
+@cache
+def _neighbours() -> Any:
+    return _load(NEIGHBOURS_FILE)
 
 
 def contains(lat: float, lng: float) -> bool:
@@ -34,6 +49,16 @@ def contains(lat: float, lng: float) -> bool:
 
 def contains_many(lat: ArrayLike, lng: ArrayLike) -> NDArray[np.bool_]:
     return np.asarray(shapely.contains_xy(_outline(), np.asarray(lng), np.asarray(lat)))
+
+
+def foreign_many(lat: ArrayLike, lng: ArrayLike) -> NDArray[np.bool_]:
+    """True where a point is in Canada or Mexico rather than on US land or water."""
+    lat, lng = np.asarray(lat), np.asarray(lng)
+    outside = ~contains_many(lat, lng)
+    foreign = np.zeros(outside.shape, dtype=bool)
+    if outside.any():
+        foreign[outside] = shapely.contains_xy(_neighbours(), lng[outside], lat[outside])
+    return foreign
 
 
 def nearest_inside(lat: float, lng: float) -> tuple[float, float, float]:

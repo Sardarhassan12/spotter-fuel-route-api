@@ -59,3 +59,26 @@ def test_no_candidates_on_foreign_stretches():
     route = build_route_line(lat, lng, provider_miles=256.0)
     assert route.outside_us_miles > 150
     assert hits_for(route, [(42.6, -81.0)], [0.0]) == []
+
+
+@pytest.mark.parametrize(
+    ("name", "lat", "lng"),
+    [
+        # Water the land outline leaves out; every one once raised route_outside_usa.
+        ("Bay Bridge, San Francisco", [37.79, 37.80, 37.815], [-122.39, -122.37, -122.357]),
+        ("Seven Mile Bridge, Florida Keys", [24.70, 24.69, 24.675], [-81.10, -81.17, -81.241]),
+        ("Verrazzano Bridge, New York", [40.61, 40.604, 40.60], [-74.06, -74.052, -74.04]),
+        ("Delaware Memorial Bridge", [39.69, 39.692, 39.695], [-75.54, -75.529, -75.52]),
+    ],
+)
+def test_us_water_is_not_foreign(name, lat, lng):
+    route = build_route_line(np.array(lat), np.array(lng), provider_miles=5.0)
+    assert route.outside_us_miles == 0, name
+
+
+def test_mexico_counts_as_foreign():
+    # El Paso into Ciudad Juarez and on to Chihuahua.
+    route = build_route_line(
+        np.array([31.76, 31.0, 28.63]), np.array([-106.45, -106.4, -106.07]), 230.0
+    )
+    assert route.outside_us_miles > 150
