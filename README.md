@@ -61,6 +61,26 @@ collection and the `Spotter local` environment, then run the folders in order).
 Configuration is environment-driven; [`.env.example`](.env.example) documents every
 variable with a safe local default. Copy it to `.env` to change anything.
 
+### Database: SQLite by default, PostgreSQL optional
+
+- **Quick setup: SQLite.** Nothing to install. The database is `db.sqlite3` in the project
+  root, and the quick-start commands above create and fill it.
+- **PostgreSQL or another database:** copy [`.env.example`](.env.example) to `.env` and set
+  `DATABASE_URL` there, for example
+  `DATABASE_URL=postgres://user:password@localhost:5432/spotter`. Settings read it in
+  [`config/settings/base.py`](config/settings/base.py) with `env.db("DATABASE_URL")`.
+- PostgreSQL also needs a driver, which is not a project dependency:
+  `uv add "psycopg[binary]"` records it in `pyproject.toml`.
+- Then run `migrate`, `load_gazetteer` and `import_stations` exactly as above.
+
+### Fuel-price CSV
+
+- The fuel-price file Spotter supplied is included at `data/raw/fuel-prices-for-be-assessment.csv`.
+- `uv run python manage.py import_stations` loads that file into the database by default.
+  To load a different file, pass its path:
+  `uv run python manage.py import_stations path/to/file.csv`.
+- The tests use the small `data/sample/stations_sample.csv`, not the full file.
+
 ### Routing provider: OpenRouteService or OSRM
 
 | `ORS_API_KEY` | Provider used | Notes |
@@ -332,7 +352,7 @@ CI (`.github/workflows/ci.yml`) runs lint, strict typing, tests with a coverage 
 ## Data licensing
 
 - `data/raw/fuel-prices-for-be-assessment.csv` is OPIS price data supplied by Spotter for
-  this assessment. It is not redistributable, which is why this repository is private.
+  this assessment. It is included in this repository so the project runs out of the box.
 - Census Gazetteer files and the 1:5M cartographic boundary are US government works in the
   public domain. The Canada and Mexico outline (`neighbours_50m.geojson`) is cut from
   Natural Earth 1:50M admin-0 countries, also public domain.
