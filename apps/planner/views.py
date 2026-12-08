@@ -45,8 +45,8 @@ def _plan_context(body: dict[str, Any]) -> dict[str, Any]:
         "stops": body["fuel_stops"],
         "gaps": [],
         "distance_miles": body["route"]["distance_miles"],
-        "fuel_cost": body["totals"]["fuel_cost_usd"],
-        "trip_fuel_cost": body["totals"]["trip_fuel_cost_usd"],
+        "total_fuel_cost": body["totals"]["total_fuel_cost_usd"],
+        "purchased_fuel_cost": body["totals"]["purchased_fuel_cost_usd"],
         "attribution": body["attribution"],
         "coordinates": body["route"]["geometry"]["coordinates"],
     }

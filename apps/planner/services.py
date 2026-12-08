@@ -38,7 +38,7 @@ logger = logging.getLogger(__name__)
 
 ALGORITHM = "dp-1mi-safe"
 # Part of every plan id: changing the algorithm must not serve plans cached by the old one.
-ALGORITHM_VERSION = "1"
+ALGORITHM_VERSION = "2"
 
 
 @dataclass(frozen=True, slots=True)

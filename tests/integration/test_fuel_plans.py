@@ -7,6 +7,7 @@ from rest_framework.test import APIClient
 from apps.planner.api.throttles import PlanThrottle
 from apps.stations.models import ImportBatch
 from providers import errors as provider_errors
+from tests.support.planner import WEST, add_station
 
 URL = "/api/v1/fuel-plans"
 TRIP = {"start": "Westend, KS", "finish": "Eastend, Kansas"}
@@ -29,8 +30,12 @@ def test_full_tank_needs_no_stop(client, corridor, provider):
     body = response.json()
     assert response.status_code == 200
     assert body["fuel_stops"] == []
-    assert body["totals"]["fuel_cost_usd"] == "0.00"
-    assert body["totals"]["trip_fuel_price_basis"] == "corridor_median"
+    totals = body["totals"]
+    assert totals["purchased_fuel_cost_usd"] == "0.00"
+    # No stop, but the trip still burns fuel: the headline prices every gallon of it.
+    assert totals["start_tank"]["price_basis"] == "corridor_median"
+    burned = Decimal(totals["gallons_used"]) * Decimal(totals["start_tank"]["price_per_gallon"])
+    assert abs(Decimal(totals["total_fuel_cost_usd"]) - burned) <= Decimal("0.02")
     assert 280 < body["route"]["distance_miles"] < 295
     assert "Server-Timing" in response.headers
 
@@ -40,7 +45,17 @@ def test_low_start_fuel_buys_at_the_cheapest_reachable_stations(client, corridor
     stops = body["fuel_stops"]
     assert stops[0]["station"]["opis_id"] == 102
     assert 103 in [s["station"]["opis_id"] for s in stops]
-    assert sum(Decimal(s["cost"]) for s in stops) == Decimal(body["totals"]["fuel_cost_usd"])
+    totals = body["totals"]
+    assert sum(Decimal(s["cost"]) for s in stops) == Decimal(totals["purchased_fuel_cost_usd"])
+    assert Decimal(totals["total_fuel_cost_usd"]) == (
+        Decimal(totals["start_tank"]["value_usd"])
+        + Decimal(totals["purchased_fuel_cost_usd"])
+        - Decimal(totals["end_tank"]["value_usd"])
+    )
+    assert totals["start_tank"]["gallons"] == "10.000"
+    # Alpha is 27 miles from the start, outside the origin window.
+    assert totals["start_tank"]["price_basis"] == "first_stop"
+    assert totals["start_tank"]["price_per_gallon"] == stops[0]["price_per_gallon"]
     for stop in stops:
         expected = Decimal(stop["gallons"]) * Decimal(stop["price_per_gallon"])
         assert abs(Decimal(stop["cost"]) - expected) <= Decimal("0.01")
@@ -243,3 +258,30 @@ def test_new_batch_changes_the_plan_id(client, corridor, provider):
 
     index.reset_index()
     assert post(client, TRIP).json()["plan_id"] != first
+
+
+def test_total_cost_prices_the_starting_tank_at_the_origin_station(client, corridor, provider):
+    add_station(corridor, 199, "Origin", WEST + 0.05, "3.500")
+    body = post(client, TRIP).json()
+    totals = body["totals"]
+    assert totals["start_tank"] == {
+        "gallons": "50.000",
+        "price_per_gallon": "3.500",
+        "price_basis": "origin_station",
+        "value_usd": "175.00",
+    }
+    used = Decimal(totals["gallons_used"])
+    assert Decimal(totals["end_tank"]["gallons"]) == Decimal("50.000") - used
+    assert Decimal(totals["total_fuel_cost_usd"]) == pytest.approx(
+        used * Decimal("3.5"), abs=Decimal("0.02")
+    )
+    assert Decimal(totals["total_fuel_cost_usd"]) > Decimal(totals["purchased_fuel_cost_usd"])
+
+
+def test_total_cost_credits_fuel_left_at_the_finish(client, corridor, provider):
+    body = post(client, {**TRIP, "options": {"start_fuel_miles": 30}}).json()
+    totals = body["totals"]
+    bought, used = Decimal(totals["gallons_purchased"]), Decimal(totals["gallons_used"])
+    left = Decimal(totals["end_tank"]["gallons"])
+    assert left == Decimal("3.000") + bought - used
+    assert totals["end_tank"]["price_per_gallon"] == body["fuel_stops"][-1]["price_per_gallon"]

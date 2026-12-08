@@ -125,11 +125,11 @@
                 "exec": [
                   "pm.test(\"200 with a plan\", () => pm.response.to.have.status(200));",
                   "const body = pm.response.json();",
-                  "pm.test(\"totals are money strings\", () => pm.expect(body.totals.fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/));",
+                  "pm.test(\"totals are money strings\", () => { pm.expect(body.totals.total_fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/); pm.expect(body.totals.purchased_fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/); });",
                   "pm.test(\"one routing call at most\", () => pm.expect(body.meta.routing_api_calls).to.be.at.most(1));",
                   "pm.collectionVariables.set(\"planId\", body.plan_id);",
                   "pm.collectionVariables.set(\"mapUrl\", body.map_url);",
-                  "console.log(`${body.route.distance_miles} mi, ${body.totals.stops} stops, $${body.totals.fuel_cost_usd}`, body.meta.timings_ms);"
+                  "console.log(`${body.route.distance_miles} mi, ${body.totals.stops} stops, total $${body.totals.total_fuel_cost_usd} (bought $${body.totals.purchased_fuel_cost_usd})`, body.meta.timings_ms);"
                 ]
               }
             }
@@ -180,11 +180,11 @@
                 "exec": [
                   "pm.test(\"200 with a plan\", () => pm.response.to.have.status(200));",
                   "const body = pm.response.json();",
-                  "pm.test(\"totals are money strings\", () => pm.expect(body.totals.fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/));",
+                  "pm.test(\"totals are money strings\", () => { pm.expect(body.totals.total_fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/); pm.expect(body.totals.purchased_fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/); });",
                   "pm.test(\"one routing call at most\", () => pm.expect(body.meta.routing_api_calls).to.be.at.most(1));",
                   "pm.collectionVariables.set(\"planId\", body.plan_id);",
                   "pm.collectionVariables.set(\"mapUrl\", body.map_url);",
-                  "console.log(`${body.route.distance_miles} mi, ${body.totals.stops} stops, $${body.totals.fuel_cost_usd}`, body.meta.timings_ms);"
+                  "console.log(`${body.route.distance_miles} mi, ${body.totals.stops} stops, total $${body.totals.total_fuel_cost_usd} (bought $${body.totals.purchased_fuel_cost_usd})`, body.meta.timings_ms);"
                 ]
               }
             }
@@ -235,11 +235,11 @@
                 "exec": [
                   "pm.test(\"200 with a plan\", () => pm.response.to.have.status(200));",
                   "const body = pm.response.json();",
-                  "pm.test(\"totals are money strings\", () => pm.expect(body.totals.fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/));",
+                  "pm.test(\"totals are money strings\", () => { pm.expect(body.totals.total_fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/); pm.expect(body.totals.purchased_fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/); });",
                   "pm.test(\"one routing call at most\", () => pm.expect(body.meta.routing_api_calls).to.be.at.most(1));",
                   "pm.collectionVariables.set(\"planId\", body.plan_id);",
                   "pm.collectionVariables.set(\"mapUrl\", body.map_url);",
-                  "console.log(`${body.route.distance_miles} mi, ${body.totals.stops} stops, $${body.totals.fuel_cost_usd}`, body.meta.timings_ms);"
+                  "console.log(`${body.route.distance_miles} mi, ${body.totals.stops} stops, total $${body.totals.total_fuel_cost_usd} (bought $${body.totals.purchased_fuel_cost_usd})`, body.meta.timings_ms);"
                 ]
               }
             }
@@ -290,11 +290,11 @@
                 "exec": [
                   "pm.test(\"200 with a plan\", () => pm.response.to.have.status(200));",
                   "const body = pm.response.json();",
-                  "pm.test(\"totals are money strings\", () => pm.expect(body.totals.fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/));",
+                  "pm.test(\"totals are money strings\", () => { pm.expect(body.totals.total_fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/); pm.expect(body.totals.purchased_fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/); });",
                   "pm.test(\"one routing call at most\", () => pm.expect(body.meta.routing_api_calls).to.be.at.most(1));",
                   "pm.collectionVariables.set(\"planId\", body.plan_id);",
                   "pm.collectionVariables.set(\"mapUrl\", body.map_url);",
-                  "console.log(`${body.route.distance_miles} mi, ${body.totals.stops} stops, $${body.totals.fuel_cost_usd}`, body.meta.timings_ms);"
+                  "console.log(`${body.route.distance_miles} mi, ${body.totals.stops} stops, total $${body.totals.total_fuel_cost_usd} (bought $${body.totals.purchased_fuel_cost_usd})`, body.meta.timings_ms);"
                 ]
               }
             }
@@ -345,11 +345,11 @@
                 "exec": [
                   "pm.test(\"200 with a plan\", () => pm.response.to.have.status(200));",
                   "const body = pm.response.json();",
-                  "pm.test(\"totals are money strings\", () => pm.expect(body.totals.fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/));",
+                  "pm.test(\"totals are money strings\", () => { pm.expect(body.totals.total_fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/); pm.expect(body.totals.purchased_fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/); });",
                   "pm.test(\"one routing call at most\", () => pm.expect(body.meta.routing_api_calls).to.be.at.most(1));",
                   "pm.collectionVariables.set(\"planId\", body.plan_id);",
                   "pm.collectionVariables.set(\"mapUrl\", body.map_url);",
-                  "console.log(`${body.route.distance_miles} mi, ${body.totals.stops} stops, $${body.totals.fuel_cost_usd}`, body.meta.timings_ms);"
+                  "console.log(`${body.route.distance_miles} mi, ${body.totals.stops} stops, total $${body.totals.total_fuel_cost_usd} (bought $${body.totals.purchased_fuel_cost_usd})`, body.meta.timings_ms);"
                 ]
               }
             }
@@ -400,11 +400,11 @@
                 "exec": [
                   "pm.test(\"200 with a plan\", () => pm.response.to.have.status(200));",
                   "const body = pm.response.json();",
-                  "pm.test(\"totals are money strings\", () => pm.expect(body.totals.fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/));",
+                  "pm.test(\"totals are money strings\", () => { pm.expect(body.totals.total_fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/); pm.expect(body.totals.purchased_fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/); });",
                   "pm.test(\"one routing call at most\", () => pm.expect(body.meta.routing_api_calls).to.be.at.most(1));",
                   "pm.collectionVariables.set(\"planId\", body.plan_id);",
                   "pm.collectionVariables.set(\"mapUrl\", body.map_url);",
-                  "console.log(`${body.route.distance_miles} mi, ${body.totals.stops} stops, $${body.totals.fuel_cost_usd}`, body.meta.timings_ms);",
+                  "console.log(`${body.route.distance_miles} mi, ${body.totals.stops} stops, total $${body.totals.total_fuel_cost_usd} (bought $${body.totals.purchased_fuel_cost_usd})`, body.meta.timings_ms);",
                   "pm.test(\"served from cache\", () => pm.expect(body.meta.cache_hit).to.be.true);"
                 ]
               }

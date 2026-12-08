@@ -17,8 +17,8 @@
       {% else %}
         <p class="totals">
           {{ distance_miles }} mi &middot; {{ stops|length }} stop{{ stops|length|pluralize }}
-          &middot; fuel bought <strong>${{ fuel_cost }}</strong>
-          &middot; trip fuel ${{ trip_fuel_cost }}
+          &middot; total fuel <strong>${{ total_fuel_cost }}</strong>
+          &middot; bought at stops ${{ purchased_fuel_cost }}
         </p>
       {% endif %}
       <ol class="stops">
