@@ -13,6 +13,9 @@ from common.request_context import current_request_id
 
 # Attributes every LogRecord carries; anything else was passed through `extra=`.
 _RESERVED = frozenset(vars(logging.makeLogRecord({})).keys()) | {"message", "asctime"}
+# Django's own extras: the raw socket or request object (a repr full of addresses, and
+# the request line is already in msg) and a second, local-time timestamp.
+_DROPPED = frozenset({"request", "server_time"})
 
 
 class RequestIdFilter(logging.Filter):
@@ -38,7 +41,13 @@ class JsonFormatter(logging.Formatter):
             "logger": record.name,
             "msg": record.getMessage(),
         }
-        payload.update({key: value for key, value in vars(record).items() if key not in _RESERVED})
+        payload.update(
+            {
+                key: value
+                for key, value in vars(record).items()
+                if key not in _RESERVED and key not in _DROPPED
+            }
+        )
         if record.exc_info:
             payload["exc"] = self.formatException(record.exc_info)
         return json.dumps(payload, default=str, ensure_ascii=True)

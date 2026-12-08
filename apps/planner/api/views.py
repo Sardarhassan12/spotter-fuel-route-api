@@ -4,7 +4,7 @@ import re
 from typing import Any
 
 from django.http import HttpRequest, JsonResponse
-from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_safe
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -54,7 +54,7 @@ class FuelPlanDetailView(APIView):
         return Response(plan, headers={"Cache-Control": "no-store"})
 
 
-@require_GET
+@require_safe
 def readyz(request: HttpRequest) -> JsonResponse:
     """Ready once a price batch is current and its station index is in memory."""
     try:
