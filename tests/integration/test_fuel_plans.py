@@ -105,15 +105,47 @@ def test_zero_start_fuel_names_the_first_station(client, corridor, provider):
     assert body["first_station"]["opis_id"] == 101
 
 
-def test_gap_returns_every_stretch_with_route_and_map(client, corridor, provider, settings):
+def test_strict_gap_returns_every_stretch_with_route_and_map(client, corridor, provider, settings):
     settings.FUEL = {**settings.FUEL, "MAX_RANGE_MILES": 40, "DEFAULT_START_FUEL_MILES": 40}
-    response = post(client, TRIP)
+    response = post(client, {**TRIP, "options": {"strict": True}})
     body = response.json()
     assert response.status_code == 422
     assert body["code"] == "no_feasible_plan"
     assert body["gaps"]
     assert body["route"]["geometry"]["type"] == "LineString"
     assert body["map_url"].startswith("/maps/")
+
+
+def test_gaps_by_default_give_a_best_effort_plan_that_says_so(client, corridor, provider, settings):
+    settings.FUEL = {**settings.FUEL, "MAX_RANGE_MILES": 40, "DEFAULT_START_FUEL_MILES": 40}
+    response = post(client, TRIP)
+    body = response.json()
+    assert response.status_code == 200
+    assert body["coverage_gaps"]
+    assert "coverage_gaps_estimated" in body["warnings"]
+    kinds = {stop["kind"] for stop in body["fuel_stops"]}
+    assert kinds == {"listed", "estimated"}
+    assert [s["sequence"] for s in body["fuel_stops"]] == list(
+        range(1, len(body["fuel_stops"]) + 1)
+    )
+    miles = [s["mile_marker"] for s in body["fuel_stops"]]
+    assert miles == sorted(miles)
+    for stop in body["fuel_stops"]:
+        if stop["kind"] == "estimated":
+            assert stop["price_basis"] == "nearest_listed_station"
+            assert stop["nearest_listed_station"]["opis_id"]
+    totals = body["totals"]
+    assert totals["includes_estimates"] is True
+    estimated = sum(Decimal(s["cost"]) for s in body["fuel_stops"] if s["kind"] == "estimated")
+    assert Decimal(totals["estimated_fuel_cost_usd"]) == estimated
+    assert Decimal(totals["purchased_fuel_cost_usd"]) == sum(
+        Decimal(s["cost"]) for s in body["fuel_stops"]
+    )
+
+
+def test_strict_must_be_a_json_boolean(client, corridor, provider):
+    body = post(client, {**TRIP, "options": {"strict": "yes"}}).json()
+    assert body["code"] == "validation_error"
 
 
 @pytest.mark.parametrize(

@@ -31,6 +31,7 @@ class FuelPlanCreateView(APIView):
                 finish=data["finish"],
                 start_fuel_miles=options.get("start_fuel_miles"),
                 corridor_miles=options.get("corridor_miles"),
+                strict=options.get("strict", False),
             )
         )
         return Response(

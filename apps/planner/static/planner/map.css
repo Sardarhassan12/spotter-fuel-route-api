@@ -18,3 +18,12 @@ body { margin: 0; }
 @media (max-width: 720px) {
   .layout { grid-template-columns: 1fr; grid-template-rows: auto 60vh; height: auto; }
 }
+
+.estimated-icon {
+  background: #b45309;
+  border-style: dashed;
+}
+
+.estimate {
+  color: #b45309;
+}

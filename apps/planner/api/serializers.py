@@ -19,6 +19,15 @@ class StrictFloatField(serializers.FloatField):
         return value
 
 
+class StrictBooleanField(serializers.BooleanField):
+    """DRF's BooleanField accepts "yes", 1 and "false"; options must be JSON booleans."""
+
+    def to_internal_value(self, data: Any) -> bool:
+        if not isinstance(data, bool):
+            raise serializers.ValidationError("Must be a JSON boolean.")
+        return data
+
+
 class StrictSerializer(serializers.Serializer[dict[str, Any]]):
     def to_internal_value(self, data: Any) -> dict[str, Any]:
         if isinstance(data, dict):
@@ -66,6 +75,8 @@ class LocationField(serializers.Field[Any, Any, Any, Any]):
 class OptionsSerializer(StrictSerializer):
     start_fuel_miles = StrictFloatField(required=False, min_value=0)
     corridor_miles = StrictFloatField(required=False, min_value=1, max_value=10)
+    # true: a coverage gap is a 422 no_feasible_plan instead of an estimated stop.
+    strict = StrictBooleanField(required=False)
 
     def validate_start_fuel_miles(self, value: float) -> float:
         tank = settings.FUEL["MAX_RANGE_MILES"]

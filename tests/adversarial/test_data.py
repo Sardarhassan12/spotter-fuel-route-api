@@ -24,20 +24,38 @@ def post(body):
     return APIClient().post(URL, json.dumps(body), content_type="application/json")
 
 
-def test_data1_trip_one_mile_beyond_the_tank_with_no_usable_station_is_422(
+def test_data1_trip_one_mile_beyond_the_tank_with_no_usable_station_is_422_in_strict_mode(
     corridor, provider, settings
 ):
     # San Francisco to San Diego is 500.9 miles with no station on the way: infeasible by
     # 0.9 miles. The answer must say where the uncovered stretch is, with route and map.
     settings.FUEL = {**settings.FUEL, "MAX_RANGE_MILES": 286, "DEFAULT_START_FUEL_MILES": 286}
     Locality.objects.update(confidence="low")
-    response = post(TRIP)
+    response = post({**TRIP, "options": {"strict": True}})
     body = response.json()
     assert response.status_code == 422
     assert body["code"] == "no_feasible_plan"
     ((start, end),) = [(g["from_mile"], g["to_mile"]) for g in body["gaps"]]
     assert start == 0.0 and end == pytest.approx(body["route"]["distance_miles"], abs=0.1)
     assert body["map_url"].startswith("/maps/")
+
+
+def test_data1_same_trip_by_default_buys_the_missing_mile_as_an_estimate(
+    corridor, provider, settings
+):
+    settings.FUEL = {**settings.FUEL, "MAX_RANGE_MILES": 286, "DEFAULT_START_FUEL_MILES": 286}
+    Locality.objects.update(confidence="low")
+    response = post(TRIP)
+    body = response.json()
+    assert response.status_code == 200
+    assert "coverage_gaps_estimated" in body["warnings"]
+    ((stop),) = body["fuel_stops"]
+    assert stop["kind"] == "estimated" and stop["station"] is None
+    # Only the shortfall is bought at the stand-in, never a tankful.
+    assert Decimal(stop["gallons"]) <= Decimal("1.0")
+    assert body["totals"]["includes_estimates"] is True
+    assert body["totals"]["estimated_fuel_cost_usd"] == stop["cost"]
+    assert body["coverage_gaps"][0]["from_mile"] == 0.0
 
 
 def test_data2_low_confidence_station_is_never_a_stop(corridor, provider):

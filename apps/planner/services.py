@@ -28,7 +28,8 @@ from common.timing import StageTimer
 from engine import border
 from engine import errors as engine_errors
 from engine.corridor import CorridorHit, RouteLine, build_route_line, find_hits
-from engine.domain import StopOption, VehicleProfile
+from engine.domain import Gap, Purchase, StopOption, VehicleProfile
+from engine.geo import miles_for_chord, unit_vectors
 from engine.optimizer import plan_fuel_stops
 from providers.errors import ProviderError
 from providers.factory import ProviderChoice, choose_provider
@@ -39,6 +40,13 @@ logger = logging.getLogger(__name__)
 ALGORITHM = "dp-1mi-safe"
 # Part of every plan id: changing the algorithm must not serve plans cached by the old one.
 ALGORITHM_VERSION = "2"
+# Best-effort plans: stand-in stops inside a coverage gap, and their optimiser price per
+# gallon, far above any real price so they are used only to cross the gap.
+GAP_STOP_STEP_MILES = 10.0
+# Fuel kept in hand when a stand-in is placed where the tank would run low: covers the
+# detour and position margins of the listed station before the gap.
+GAP_STAND_IN_SLACK_MILES = 25
+GAP_PENALTY_PRICE = 100.0
 
 
 @dataclass(frozen=True, slots=True)
@@ -47,6 +55,7 @@ class PlanRequest:
     finish: str | dict[str, float]
     start_fuel_miles: float | None = None
     corridor_miles: float | None = None
+    strict: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -57,6 +66,8 @@ class Trip:
     finish: Location
     start_fuel_miles: float
     corridor_miles: float
+    # True: answer 422 no_feasible_plan at a coverage gap instead of estimating a stop.
+    strict: bool = False
 
     def payload(self) -> dict[str, Any]:
         return asdict(self)
@@ -68,6 +79,7 @@ class Trip:
             finish=Location(**payload["finish"]),
             start_fuel_miles=float(payload["start_fuel_miles"]),
             corridor_miles=float(payload["corridor_miles"]),
+            strict=bool(payload.get("strict", False)),
         )
 
 
@@ -96,6 +108,7 @@ def plan_trip(request: PlanRequest) -> PlanResult:
             if request.corridor_miles is None
             else request.corridor_miles
         ),
+        strict=request.strict,
     )
     return plan_for(trip, timer)
 
@@ -160,6 +173,7 @@ def _compute(trip: Trip, plan_id: str, index: StationIndex, timer: StageTimer) -
         plan_id=plan_id,
         trip_labels=(trip.start.label, trip.finish.label),
         state_assumed=(trip.start.state_assumed, trip.finish.state_assumed),
+        strict=trip.strict,
         vehicle=vehicle,
         start_fuel_miles=trip.start_fuel_miles,
         corridor_miles=trip.corridor_miles,
@@ -195,13 +209,25 @@ def _compute(trip: Trip, plan_id: str, index: StationIndex, timer: StageTimer) -
         # comparable, so a plan through Canada or Mexico is not one we can stand behind.
         warnings.append("route_outside_usa")
         raise presenters.route_leaves_usa(context, route_view, warnings)
+    estimated: list[tuple[presenters.EstimatedStop, Purchase]] = []
+    gaps: list[Gap] = []
     with timer.stage("optimize"):
         try:
             purchases = plan_fuel_stops(
                 options, route.distance_miles, vehicle, trip.start_fuel_miles
             )
         except engine_errors.NoFeasiblePlan as exc:
-            raise presenters.no_feasible_plan(context, route_view, exc.gaps, warnings) from exc
+            if trip.strict:
+                raise presenters.no_feasible_plan(context, route_view, exc.gaps, warnings) from exc
+            gaps = exc.gaps
+            try:
+                purchases, estimated = _best_effort(
+                    options, line, index, gaps, route.distance_miles, vehicle, trip.start_fuel_miles
+                )
+            except engine_errors.DomainError as inner:
+                # Too little starting fuel even for a stand-in: the strict answer is right.
+                raise presenters.no_feasible_plan(context, route_view, gaps, warnings) from inner
+            warnings.append("coverage_gaps_estimated")
         except engine_errors.InsufficientStartFuel as exc:
             first = options_hits[exc.option_index]
             raise presenters.insufficient_start_fuel(
@@ -215,6 +241,106 @@ def _compute(trip: Trip, plan_id: str, index: StationIndex, timer: StageTimer) -
         stops=[(options_hits[p.option_index], options[p.option_index], p) for p in purchases],
         corridor_hits=hits,
         warnings=warnings,
+        estimated=estimated,
+        gaps=gaps,
+    )
+
+
+def _best_effort(
+    options: list[StopOption],
+    line: RouteLine,
+    index: StationIndex,
+    gaps: list[Gap],
+    route_miles: float,
+    vehicle: VehicleProfile,
+    start_fuel_miles: float,
+) -> tuple[list[Purchase], list[tuple[presenters.EstimatedStop, Purchase]]]:
+    """Plan across coverage gaps with stand-in stops priced as a last resort.
+
+    Stand-ins sit on the route inside each gap at a penalty price no real station comes
+    near, so the optimiser buys the least it can there: just enough to reach the next
+    listed station. The response prices those gallons at the nearest listed station
+    and marks them as estimates.
+
+    The optimiser has no per-stop cost, so many stand-ins would let it split a top-up
+    into several small ones. The first layout therefore puts one stand-in where the
+    tank would run low and then one per tankful; a 10-mile grid is the fallback.
+    """
+    sparse = _sparse_gap_miles(gaps, vehicle.max_range_miles, start_fuel_miles)
+    try:
+        return _plan_with_stand_ins(
+            options, line, index, sparse, route_miles, vehicle, start_fuel_miles
+        )
+    except engine_errors.DomainError:
+        dense = _dense_gap_miles(gaps)
+        return _plan_with_stand_ins(
+            options, line, index, dense, route_miles, vehicle, start_fuel_miles
+        )
+
+
+def _plan_with_stand_ins(
+    options: list[StopOption],
+    line: RouteLine,
+    index: StationIndex,
+    gap_miles: list[float],
+    route_miles: float,
+    vehicle: VehicleProfile,
+    start_fuel_miles: float,
+) -> tuple[list[Purchase], list[tuple[presenters.EstimatedStop, Purchase]]]:
+    stand_ins = [_estimated_stop(line, index, mile) for mile in gap_miles]
+    merged = sorted(
+        [(o.mile, o, i) for i, o in enumerate(options)]
+        + [
+            (s.mile, StopOption(s.mile, GAP_PENALTY_PRICE, 0.0, 0.0), len(options) + k)
+            for k, s in enumerate(stand_ins)
+        ],
+        key=lambda item: (item[0], item[2]),
+    )
+    plan = plan_fuel_stops([o for _, o, _ in merged], route_miles, vehicle, start_fuel_miles)
+    listed, estimated = [], []
+    for purchase in plan:
+        source = merged[purchase.option_index][2]
+        if source < len(options):
+            listed.append(Purchase(source, purchase.miles))
+        else:
+            estimated.append((stand_ins[source - len(options)], purchase))
+    return listed, estimated
+
+
+def _sparse_gap_miles(gaps: list[Gap], capacity: int, start_fuel: float) -> list[float]:
+    """Where the tank runs low inside each gap, then every tankful after that."""
+    miles: list[float] = []
+    step = capacity - GAP_STAND_IN_SLACK_MILES
+    for gap in gaps:
+        fuel = start_fuel if gap.from_mile == 0 else capacity
+        mile = gap.from_mile + fuel - GAP_STAND_IN_SLACK_MILES
+        found = False
+        while gap.from_mile < mile < gap.to_mile:
+            miles.append(mile)
+            found = True
+            mile += step
+        if not found:
+            miles.append((gap.from_mile + gap.to_mile) / 2)
+    return miles
+
+
+def _dense_gap_miles(gaps: list[Gap]) -> list[float]:
+    miles: list[float] = []
+    for gap in gaps:
+        inside = np.arange(gap.from_mile + GAP_STOP_STEP_MILES, gap.to_mile, GAP_STOP_STEP_MILES)
+        miles.extend(inside.tolist() or [(gap.from_mile + gap.to_mile) / 2])
+    return miles
+
+
+def _estimated_stop(line: RouteLine, index: StationIndex, mile: float) -> presenters.EstimatedStop:
+    route_index = min(int(np.searchsorted(line.miles, mile)), len(line.miles) - 1)
+    vector = unit_vectors([line.lat[route_index]], [line.lng[route_index]])
+    chord, station = index.tree.query(vector[0])
+    return presenters.EstimatedStop(
+        mile=float(line.miles[route_index]),
+        route_index=route_index,
+        station_index=int(station),
+        distance_mi=float(miles_for_chord(chord)),
     )
 
 

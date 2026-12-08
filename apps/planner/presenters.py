@@ -33,6 +33,7 @@ class PlanContext:
     plan_id: str
     trip_labels: tuple[str, str]
     state_assumed: tuple[bool, bool]
+    strict: bool
     vehicle: VehicleProfile
     start_fuel_miles: float
     corridor_miles: float
@@ -49,6 +50,19 @@ class RouteView:
     lookup: RouteLookup
 
 
+@dataclass(frozen=True, slots=True)
+class EstimatedStop:
+    """Fuel bought where the price file has no reachable station (best-effort plans).
+
+    Priced at the nearest listed station's price, which is an estimate and says so.
+    """
+
+    mile: float
+    route_index: int
+    station_index: int
+    distance_mi: float
+
+
 def plan_body(
     context: PlanContext,
     view: RouteView,
@@ -56,45 +70,88 @@ def plan_body(
     stops: Sequence[tuple[CorridorHit, StopOption, Purchase]],
     corridor_hits: Sequence[CorridorHit],
     warnings: list[str],
+    estimated: Sequence[tuple[EstimatedStop, Purchase]] = (),
+    gaps: Sequence[Gap] = (),
 ) -> dict[str, Any]:
     mpg = Decimal(context.vehicle.mpg)
-    fuel_stops = []
-    spent, bought, detour_miles = Decimal(0), Decimal(0), Decimal(0)
-    for sequence, (hit, option, purchase) in enumerate(stops, start=1):
+    entries: list[tuple[float, Decimal, dict[str, Any]]] = []
+    spent, bought, detour_miles, estimated_spent = Decimal(0), Decimal(0), Decimal(0), Decimal(0)
+    for hit, option, purchase in stops:
         record = index.records[hit.station_index]
         gallons = Decimal(purchase.miles) / mpg
         cost = to_cents(gallons * record.price)
         spent += cost
         bought += gallons
         detour_miles += Decimal(str(round(2 * option.detour_miles, 1)))
-        fuel_stops.append(
-            {
-                "sequence": sequence,
-                "station": _station(record),
-                "map_point": _point(view.line, hit.route_index),
-                "position_precision": "city",
-                "position_confidence": record.confidence,
-                "mile_marker": round(hit.mile, 1),
-                "distance_from_route_miles": round(option.detour_miles, 1),
-                "detour_fuel_budgeted_miles": round(2 * option.detour_miles, 1),
-                "position_margin_miles": round(option.margin_miles, 1),
-                "price_per_gallon": price_text(record.price),
-                **_price_range(record),
-                "gallons": str(to_gallons(gallons)),
-                "cost": str(cost),
-                "alternatives": _alternatives(hit, corridor_hits, index),
-            }
+        entries.append(
+            (
+                hit.mile,
+                record.price,
+                {
+                    "kind": "listed",
+                    "station": _station(record),
+                    "map_point": _point(view.line, hit.route_index),
+                    "position_precision": "city",
+                    "position_confidence": record.confidence,
+                    "mile_marker": round(hit.mile, 1),
+                    "distance_from_route_miles": round(option.detour_miles, 1),
+                    "detour_fuel_budgeted_miles": round(2 * option.detour_miles, 1),
+                    "position_margin_miles": round(option.margin_miles, 1),
+                    "price_per_gallon": price_text(record.price),
+                    **_price_range(record),
+                    "gallons": str(to_gallons(gallons)),
+                    "cost": str(cost),
+                    "alternatives": _alternatives(hit, corridor_hits, index),
+                },
+            )
         )
+    for stop, purchase in estimated:
+        nearest = index.records[stop.station_index]
+        gallons = Decimal(purchase.miles) / mpg
+        cost = to_cents(gallons * nearest.price)
+        spent += cost
+        estimated_spent += cost
+        bought += gallons
+        entries.append(
+            (
+                stop.mile,
+                nearest.price,
+                {
+                    "kind": "estimated",
+                    "station": None,
+                    "map_point": _point(view.line, stop.route_index),
+                    "mile_marker": round(stop.mile, 1),
+                    "price_per_gallon": price_text(nearest.price),
+                    "price_basis": "nearest_listed_station",
+                    "nearest_listed_station": {
+                        **_station(nearest),
+                        "distance_miles": round(stop.distance_mi, 1),
+                    },
+                    "gallons": str(to_gallons(gallons)),
+                    "cost": str(cost),
+                    "note": "no station in the price file is reachable here; buy at any "
+                    "station on the road, this cost is an estimate",
+                },
+            )
+        )
+    entries.sort(key=lambda entry: entry[0])
+    fuel_stops = [
+        {"sequence": sequence, **body} for sequence, (_, _, body) in enumerate(entries, start=1)
+    ]
 
     used = (Decimal(str(round(view.route.distance_miles, 1))) + detour_miles) / mpg
-    paid = [index.records[hit.station_index].price for hit, _, _ in stops]
+    paid = [price for _, price, _ in entries]
     tanks = _tanks(context, index, corridor_hits, paid, bought, used)
+    totals = _totals(spent, bought, used, tanks, len(fuel_stops))
+    totals["estimated_fuel_cost_usd"] = str(to_cents(estimated_spent))
+    totals["includes_estimates"] = bool(estimated)
     return {
         "plan_id": context.plan_id,
         **_endpoints(context),
         "route": route_summary(view),
         "fuel_stops": fuel_stops,
-        "totals": _totals(spent, bought, used, tanks, len(fuel_stops)),
+        "coverage_gaps": [_gap(view.line, gap) for gap in gaps],
+        "totals": totals,
         "assumptions": _assumptions(context),
         "map_url": context.map_url,
         "warnings": warnings,
@@ -125,7 +182,12 @@ def zero_distance(context: PlanContext, point: LatLng) -> dict[str, Any]:
             "via_points": [],
         },
         "fuel_stops": [],
-        "totals": _totals(Decimal(0), Decimal(0), Decimal(0), _Tanks.empty(), 0),
+        "coverage_gaps": [],
+        "totals": {
+            **_totals(Decimal(0), Decimal(0), Decimal(0), _Tanks.empty(), 0),
+            "estimated_fuel_cost_usd": "0.00",
+            "includes_estimates": False,
+        },
         "assumptions": _assumptions(context),
         "map_url": context.map_url,
         "warnings": [
@@ -265,15 +327,7 @@ def no_feasible_plan(
     return errors.NoFeasiblePlan(
         f"The price list has no reachable station between mile {first.from_mile:.1f} and "
         f"mile {first.to_mile:.1f}{more}.",
-        gaps=[
-            {
-                "from_mile": round(gap.from_mile, 1),
-                "to_mile": round(gap.to_mile, 1),
-                "from_point": _point_at_mile(view.line, gap.from_mile),
-                "to_point": _point_at_mile(view.line, gap.to_mile),
-            }
-            for gap in gaps
-        ],
+        gaps=[_gap(view.line, gap) for gap in gaps],
         route=route_summary(view),
         map_url=context.map_url,
         warnings=warnings,
@@ -322,6 +376,7 @@ def _assumptions(context: PlanContext) -> dict[str, Any]:
         "reserve_miles": context.vehicle.reserve_miles,
         "start_fuel_miles": context.start_fuel_miles,
         "corridor_base_miles": context.corridor_miles,
+        "strict": context.strict,
         "optimizer": context.algorithm,
         "end_fuel": "reserve, plus any unused position margin",
         "total_fuel_cost": (
@@ -376,6 +431,15 @@ def _point(line: RouteLine, route_index: int) -> dict[str, float]:
     return {
         "lat": round(float(line.lat[route_index]), GEOMETRY_DIGITS),
         "lng": round(float(line.lng[route_index]), GEOMETRY_DIGITS),
+    }
+
+
+def _gap(line: RouteLine, gap: Gap) -> dict[str, Any]:
+    return {
+        "from_mile": round(gap.from_mile, 1),
+        "to_mile": round(gap.to_mile, 1),
+        "from_point": _point_at_mile(line, gap.from_mile),
+        "to_point": _point_at_mile(line, gap.to_mile),
     }
 
 

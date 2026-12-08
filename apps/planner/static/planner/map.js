@@ -41,15 +41,14 @@
   }
 
   data.stops.forEach((stop) => {
-    L.marker([stop.lat, stop.lng], { icon: icon(String(stop.sequence)) })
-      .bindPopup(
-        popup([
-          stop.name,
-          stop.place,
-          "Mile " + stop.mile + ", " + stop.distance + " mi off route",
-          stop.gallons + " gal at $" + stop.price + " = $" + stop.cost,
-        ])
-      )
+    const where = stop.estimated
+      ? "Mile " + stop.mile + ", no listed station reachable"
+      : "Mile " + stop.mile + ", " + stop.distance + " mi off route";
+    const cost = stop.gallons + " gal at $" + stop.price + " = $" + stop.cost;
+    L.marker([stop.lat, stop.lng], {
+      icon: icon(String(stop.sequence), stop.estimated ? "estimated-icon" : ""),
+    })
+      .bindPopup(popup([stop.name, stop.place, where, stop.estimated ? cost + " (estimate)" : cost]))
       .addTo(map);
   });
 
@@ -57,7 +56,9 @@
     const from = [gap.from_point[1], gap.from_point[0]];
     const to = [gap.to_point[1], gap.to_point[0]];
     L.polyline([from, to], { color: "#9b1c1c", weight: 6, opacity: 0.6, dashArray: "8 8" })
-      .bindPopup(popup(["No reachable station", "Mile " + gap.from_mile + " to " + gap.to_mile]))
+      .bindPopup(
+        popup(["No listed station reachable", "Mile " + gap.from_mile + " to " + gap.to_mile])
+      )
       .addTo(map);
   });
 })();
