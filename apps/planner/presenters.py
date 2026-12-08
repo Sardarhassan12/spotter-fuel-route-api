@@ -32,6 +32,7 @@ PRICE_DATA_NOTE = "as supplied in the assessment CSV; no date or fuel type in th
 class PlanContext:
     plan_id: str
     trip_labels: tuple[str, str]
+    state_assumed: tuple[bool, bool]
     vehicle: VehicleProfile
     start_fuel_miles: float
     corridor_miles: float
@@ -90,8 +91,7 @@ def plan_body(
     tanks = _tanks(context, index, corridor_hits, paid, bought, used)
     return {
         "plan_id": context.plan_id,
-        "start": {"label": context.trip_labels[0]},
-        "finish": {"label": context.trip_labels[1]},
+        **_endpoints(context),
         "route": route_summary(view),
         "fuel_stops": fuel_stops,
         "totals": _totals(spent, bought, used, tanks, len(fuel_stops)),
@@ -114,8 +114,7 @@ def zero_distance(context: PlanContext, point: LatLng) -> dict[str, Any]:
     coordinates = [[round(point.lng, GEOMETRY_DIGITS), round(point.lat, GEOMETRY_DIGITS)]] * 2
     return {
         "plan_id": context.plan_id,
-        "start": {"label": context.trip_labels[0]},
-        "finish": {"label": context.trip_labels[1]},
+        **_endpoints(context),
         "route": {
             "distance_miles": 0.0,
             "duration_hours": 0.0,
@@ -129,7 +128,14 @@ def zero_distance(context: PlanContext, point: LatLng) -> dict[str, Any]:
         "totals": _totals(Decimal(0), Decimal(0), Decimal(0), _Tanks.empty(), 0),
         "assumptions": _assumptions(context),
         "map_url": context.map_url,
-        "warnings": ["same_start_and_finish"],
+        "warnings": [
+            *(
+                f"{name}_state_assumed"
+                for name, assumed in zip(("start", "finish"), context.state_assumed, strict=True)
+                if assumed
+            ),
+            "same_start_and_finish",
+        ],
         "attribution": "Map data © OpenStreetMap contributors",
         "meta": {
             "provider": None,
@@ -218,6 +224,15 @@ def _totals(
         "gallons_used": str(to_gallons(used)),
         "gallons_purchased": str(to_gallons(bought)),
         "stops": stops,
+    }
+
+
+def _endpoints(context: PlanContext) -> dict[str, Any]:
+    return {
+        name: {"label": label, "state_assumed": assumed}
+        for name, label, assumed in zip(
+            ("start", "finish"), context.trip_labels, context.state_assumed, strict=True
+        )
     }
 
 

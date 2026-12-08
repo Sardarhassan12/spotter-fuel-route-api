@@ -7,7 +7,7 @@ from rest_framework.test import APIClient
 from apps.planner.api.throttles import PlanThrottle
 from apps.stations.models import ImportBatch
 from providers import errors as provider_errors
-from tests.support.planner import WEST, add_station
+from tests.support.planner import WEST, add_place, add_station
 
 URL = "/api/v1/fuel-plans"
 TRIP = {"start": "Westend, KS", "finish": "Eastend, Kansas"}
@@ -293,3 +293,33 @@ def test_plans_are_gzipped_for_clients_that_accept_it(client, corridor, provider
     assert zipped.headers["Content-Encoding"] == "gzip"
     assert "Accept-Encoding" in zipped.headers["Vary"]
     assert len(zipped.content) < len(plain.content)
+
+
+def test_bare_city_name_in_one_state_needs_no_state(client, corridor, provider):
+    body = post(client, {"start": "Westend", "finish": "Eastend, KS"}).json()
+    assert body["start"] == {"label": "Westend, KS", "state_assumed": False}
+    assert "start_state_assumed" not in body["warnings"]
+
+
+def test_bare_city_name_takes_the_dominant_state_and_says_so(client, corridor, provider):
+    add_place("4800001", "Westend", -97.0, lat=31.0, state="TX", aland=0.5)
+    body = post(client, {"start": "westend", "finish": "Eastend, KS"}).json()
+    assert body["start"] == {"label": "Westend, KS", "state_assumed": True}
+    assert "start_state_assumed" in body["warnings"]
+
+
+def test_bare_city_name_shared_by_similar_cities_lists_candidates(client, corridor, provider):
+    add_place("4800001", "Westend", -97.0, lat=31.0, state="TX", aland=2.5)
+    response = post(client, {"start": "Westend", "finish": "Eastend, KS"})
+    body = response.json()
+    assert response.status_code == 422
+    assert body["code"] == "ambiguous_location"
+    assert [c["name"] for c in body["candidates"]] == ["Westend, KS", "Westend, TX"]
+    assert '"Westend, KS"' in body["detail"]
+
+
+@pytest.mark.parametrize("value", ["66044", "66044-1234"])
+def test_zip_code_alone_gets_a_specific_message(client, corridor, provider, value):
+    body = post(client, {"start": value, "finish": "Eastend, KS"}).json()
+    assert body["code"] == "location_not_found"
+    assert "ZIP code" in body["detail"]

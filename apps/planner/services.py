@@ -159,6 +159,7 @@ def _compute(trip: Trip, plan_id: str, index: StationIndex, timer: StageTimer) -
     context = presenters.PlanContext(
         plan_id=plan_id,
         trip_labels=(trip.start.label, trip.finish.label),
+        state_assumed=(trip.start.state_assumed, trip.finish.state_assumed),
         vehicle=vehicle,
         start_fuel_miles=trip.start_fuel_miles,
         corridor_miles=trip.corridor_miles,
@@ -178,7 +179,7 @@ def _compute(trip: Trip, plan_id: str, index: StationIndex, timer: StageTimer) -
             choice.provider.name, a, b, lambda: _fetch_route(choice.provider, a, b, config), config
         )
     route = lookup.route
-    warnings = list(choice.warnings)
+    warnings = [*_location_warnings(trip), *choice.warnings]
     if lookup.via:
         warnings.append("route_rerouted_inside_usa")
 
@@ -215,6 +216,14 @@ def _compute(trip: Trip, plan_id: str, index: StationIndex, timer: StageTimer) -
         corridor_hits=hits,
         warnings=warnings,
     )
+
+
+def _location_warnings(trip: Trip) -> list[str]:
+    return [
+        f"{field}_state_assumed"
+        for field, location in (("start", trip.start), ("finish", trip.finish))
+        if location.state_assumed
+    ]
 
 
 def _leaves_usa(line: RouteLine) -> bool:
@@ -310,7 +319,12 @@ def _rounded(location: Location) -> Location:
     # Two decimals is about a kilometre: enough for routing, coarse enough to share cache
     # entries and to keep exact addresses out of tokens and keys.
     digits = settings.FUEL["COORD_PRECISION"]
-    return Location(round(location.lat, digits), round(location.lng, digits), location.label)
+    return Location(
+        round(location.lat, digits),
+        round(location.lng, digits),
+        location.label,
+        location.state_assumed,
+    )
 
 
 def _index() -> StationIndex:
