@@ -18,13 +18,16 @@ VEHICLE = VehicleProfile(max_range_miles=500, mpg=10)
 
 @st.composite
 def trips(draw, with_offsets=False):
-    route = draw(st.floats(min_value=50, max_value=2500))
+    # Lengths are drawn in tenths of a mile, so every position sits on a 0.1-mile grid.
+    # Raw floats produced stations at 6e-8 miles, which the oracles disagree about because
+    # their reachability tolerances differ.
+    route = draw(st.integers(min_value=500, max_value=25000)) / 10
     count = draw(st.integers(min_value=0, max_value=25))
     options = []
     for _ in range(count):
         detour = draw(st.floats(0, 8)) if with_offsets else 0.0
         margin = draw(st.floats(0, 10)) if with_offsets else 0.0
-        mile = draw(st.floats(0, route))
+        mile = draw(st.integers(min_value=0, max_value=round(route * 10))) / 10
         price = round(draw(st.floats(2.6, 6.4)), 3)
         options.append(StopOption(mile, price, detour, margin))
     options.sort(key=lambda o: (o.mile, o.price))

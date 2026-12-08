@@ -9,7 +9,11 @@ from collections.abc import Sequence
 from engine.domain import Gap, StopOption, VehicleProfile
 from engine.errors import NoFeasiblePlan
 
-_EPSILON = 1e-9
+# Reachability slack in miles. It matches the primal feasibility tolerance of HiGHS, the
+# solver behind the LP oracle, so a station a few float ulps past the fuel on hand is
+# reachable for both or none (HiGHS accepts up to about 1e-7). The generators put stations
+# on a 0.1-mile grid, so no real gap ever falls inside this slack.
+_EPSILON = 1e-7
 
 
 def greedy_plan(
