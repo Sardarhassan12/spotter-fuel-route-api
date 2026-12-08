@@ -125,11 +125,11 @@
                 "exec": [
                   "pm.test(\"200 with a plan\", () => pm.response.to.have.status(200));",
                   "const body = pm.response.json();",
-                  "pm.test(\"totals are money strings\", () => pm.expect(body.totals.fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/));",
+                  "pm.test(\"totals are money strings\", () => { pm.expect(body.totals.total_fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/); pm.expect(body.totals.purchased_fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/); });",
                   "pm.test(\"one routing call at most\", () => pm.expect(body.meta.routing_api_calls).to.be.at.most(1));",
                   "pm.collectionVariables.set(\"planId\", body.plan_id);",
                   "pm.collectionVariables.set(\"mapUrl\", body.map_url);",
-                  "console.log(`${body.route.distance_miles} mi, ${body.totals.stops} stops, $${body.totals.fuel_cost_usd}`, body.meta.timings_ms);"
+                  "console.log(`${body.route.distance_miles} mi, ${body.totals.stops} stops, total $${body.totals.total_fuel_cost_usd} (bought $${body.totals.purchased_fuel_cost_usd})`, body.meta.timings_ms);"
                 ]
               }
             }
@@ -180,11 +180,11 @@
                 "exec": [
                   "pm.test(\"200 with a plan\", () => pm.response.to.have.status(200));",
                   "const body = pm.response.json();",
-                  "pm.test(\"totals are money strings\", () => pm.expect(body.totals.fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/));",
+                  "pm.test(\"totals are money strings\", () => { pm.expect(body.totals.total_fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/); pm.expect(body.totals.purchased_fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/); });",
                   "pm.test(\"one routing call at most\", () => pm.expect(body.meta.routing_api_calls).to.be.at.most(1));",
                   "pm.collectionVariables.set(\"planId\", body.plan_id);",
                   "pm.collectionVariables.set(\"mapUrl\", body.map_url);",
-                  "console.log(`${body.route.distance_miles} mi, ${body.totals.stops} stops, $${body.totals.fuel_cost_usd}`, body.meta.timings_ms);"
+                  "console.log(`${body.route.distance_miles} mi, ${body.totals.stops} stops, total $${body.totals.total_fuel_cost_usd} (bought $${body.totals.purchased_fuel_cost_usd})`, body.meta.timings_ms);"
                 ]
               }
             }
@@ -235,11 +235,11 @@
                 "exec": [
                   "pm.test(\"200 with a plan\", () => pm.response.to.have.status(200));",
                   "const body = pm.response.json();",
-                  "pm.test(\"totals are money strings\", () => pm.expect(body.totals.fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/));",
+                  "pm.test(\"totals are money strings\", () => { pm.expect(body.totals.total_fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/); pm.expect(body.totals.purchased_fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/); });",
                   "pm.test(\"one routing call at most\", () => pm.expect(body.meta.routing_api_calls).to.be.at.most(1));",
                   "pm.collectionVariables.set(\"planId\", body.plan_id);",
                   "pm.collectionVariables.set(\"mapUrl\", body.map_url);",
-                  "console.log(`${body.route.distance_miles} mi, ${body.totals.stops} stops, $${body.totals.fuel_cost_usd}`, body.meta.timings_ms);"
+                  "console.log(`${body.route.distance_miles} mi, ${body.totals.stops} stops, total $${body.totals.total_fuel_cost_usd} (bought $${body.totals.purchased_fuel_cost_usd})`, body.meta.timings_ms);"
                 ]
               }
             }
@@ -290,11 +290,230 @@
                 "exec": [
                   "pm.test(\"200 with a plan\", () => pm.response.to.have.status(200));",
                   "const body = pm.response.json();",
-                  "pm.test(\"totals are money strings\", () => pm.expect(body.totals.fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/));",
+                  "pm.test(\"totals are money strings\", () => { pm.expect(body.totals.total_fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/); pm.expect(body.totals.purchased_fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/); });",
                   "pm.test(\"one routing call at most\", () => pm.expect(body.meta.routing_api_calls).to.be.at.most(1));",
                   "pm.collectionVariables.set(\"planId\", body.plan_id);",
                   "pm.collectionVariables.set(\"mapUrl\", body.map_url);",
-                  "console.log(`${body.route.distance_miles} mi, ${body.totals.stops} stops, $${body.totals.fuel_cost_usd}`, body.meta.timings_ms);"
+                  "console.log(`${body.route.distance_miles} mi, ${body.totals.stops} stops, total $${body.totals.total_fuel_cost_usd} (bought $${body.totals.purchased_fuel_cost_usd})`, body.meta.timings_ms);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New York to Miami",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/fuel-plans",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "fuel-plans"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"start\": \"New York, NY\",\n  \"finish\": \"Miami, FL\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"200 with a plan\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"total covers every gallon burned\", () => pm.expect(Number(body.totals.total_fuel_cost_usd)).to.be.at.least(Number(body.totals.purchased_fuel_cost_usd)));",
+                  "pm.collectionVariables.set(\"planId\", body.plan_id);",
+                  "pm.collectionVariables.set(\"mapUrl\", body.map_url);",
+                  "console.log(`${body.route.distance_miles} mi, ${body.totals.stops} stops, total $${body.totals.total_fuel_cost_usd} (bought $${body.totals.purchased_fuel_cost_usd})`, body.warnings);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Bare city names (Chicago to Denver)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/fuel-plans",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "fuel-plans"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"start\": \"Chicago\",\n  \"finish\": \"Denver\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"200 with a plan\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"total covers every gallon burned\", () => pm.expect(Number(body.totals.total_fuel_cost_usd)).to.be.at.least(Number(body.totals.purchased_fuel_cost_usd)));",
+                  "pm.collectionVariables.set(\"planId\", body.plan_id);",
+                  "pm.collectionVariables.set(\"mapUrl\", body.map_url);",
+                  "console.log(`${body.route.distance_miles} mi, ${body.totals.stops} stops, total $${body.totals.total_fuel_cost_usd} (bought $${body.totals.purchased_fuel_cost_usd})`, body.warnings);",
+                  "pm.test(\"states were assumed and said so\", () => { pm.expect(body.start.label).to.eql(\"Chicago, IL\"); pm.expect(body.warnings).to.include(\"start_state_assumed\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detroit to Buffalo (detour around Ontario)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/fuel-plans",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "fuel-plans"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"start\": \"Detroit, MI\",\n  \"finish\": \"Buffalo, NY\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"200 with a plan\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"total covers every gallon burned\", () => pm.expect(Number(body.totals.total_fuel_cost_usd)).to.be.at.least(Number(body.totals.purchased_fuel_cost_usd)));",
+                  "pm.collectionVariables.set(\"planId\", body.plan_id);",
+                  "pm.collectionVariables.set(\"mapUrl\", body.map_url);",
+                  "console.log(`${body.route.distance_miles} mi, ${body.totals.stops} stops, total $${body.totals.total_fuel_cost_usd} (bought $${body.totals.purchased_fuel_cost_usd})`, body.warnings);",
+                  "pm.test(\"rerouted through a US waypoint\", () => { pm.expect(body.meta.routing_api_calls).to.be.at.most(2); pm.expect(body.route.outside_usa_miles).to.be.below(10); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Los Angeles to Seattle (best effort across the CA gap)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/fuel-plans",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "fuel-plans"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"start\": \"Los Angeles, CA\",\n  \"finish\": \"Seattle, WA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"200 with a plan\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"total covers every gallon burned\", () => pm.expect(Number(body.totals.total_fuel_cost_usd)).to.be.at.least(Number(body.totals.purchased_fuel_cost_usd)));",
+                  "pm.collectionVariables.set(\"planId\", body.plan_id);",
+                  "pm.collectionVariables.set(\"mapUrl\", body.map_url);",
+                  "console.log(`${body.route.distance_miles} mi, ${body.totals.stops} stops, total $${body.totals.total_fuel_cost_usd} (bought $${body.totals.purchased_fuel_cost_usd})`, body.warnings);",
+                  "pm.test(\"gap and estimate are flagged\", () => { pm.expect(body.coverage_gaps).to.not.be.empty; pm.expect(body.totals.includes_estimates).to.eql(true); pm.expect(body.warnings).to.include(\"coverage_gaps_estimated\"); });"
                 ]
               }
             }
@@ -345,11 +564,11 @@
                 "exec": [
                   "pm.test(\"200 with a plan\", () => pm.response.to.have.status(200));",
                   "const body = pm.response.json();",
-                  "pm.test(\"totals are money strings\", () => pm.expect(body.totals.fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/));",
+                  "pm.test(\"totals are money strings\", () => { pm.expect(body.totals.total_fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/); pm.expect(body.totals.purchased_fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/); });",
                   "pm.test(\"one routing call at most\", () => pm.expect(body.meta.routing_api_calls).to.be.at.most(1));",
                   "pm.collectionVariables.set(\"planId\", body.plan_id);",
                   "pm.collectionVariables.set(\"mapUrl\", body.map_url);",
-                  "console.log(`${body.route.distance_miles} mi, ${body.totals.stops} stops, $${body.totals.fuel_cost_usd}`, body.meta.timings_ms);"
+                  "console.log(`${body.route.distance_miles} mi, ${body.totals.stops} stops, total $${body.totals.total_fuel_cost_usd} (bought $${body.totals.purchased_fuel_cost_usd})`, body.meta.timings_ms);"
                 ]
               }
             }
@@ -400,11 +619,11 @@
                 "exec": [
                   "pm.test(\"200 with a plan\", () => pm.response.to.have.status(200));",
                   "const body = pm.response.json();",
-                  "pm.test(\"totals are money strings\", () => pm.expect(body.totals.fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/));",
+                  "pm.test(\"totals are money strings\", () => { pm.expect(body.totals.total_fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/); pm.expect(body.totals.purchased_fuel_cost_usd).to.match(/^\\d+\\.\\d{2}$/); });",
                   "pm.test(\"one routing call at most\", () => pm.expect(body.meta.routing_api_calls).to.be.at.most(1));",
                   "pm.collectionVariables.set(\"planId\", body.plan_id);",
                   "pm.collectionVariables.set(\"mapUrl\", body.map_url);",
-                  "console.log(`${body.route.distance_miles} mi, ${body.totals.stops} stops, $${body.totals.fuel_cost_usd}`, body.meta.timings_ms);",
+                  "console.log(`${body.route.distance_miles} mi, ${body.totals.stops} stops, total $${body.totals.total_fuel_cost_usd} (bought $${body.totals.purchased_fuel_cost_usd})`, body.meta.timings_ms);",
                   "pm.test(\"served from cache\", () => pm.expect(body.meta.cache_hit).to.be.true);"
                 ]
               }
@@ -476,7 +695,7 @@
       "name": "3. Designed failures",
       "item": [
         {
-          "name": "Seattle to Los Angeles: no safe plan (CSV has 8 CA stations)",
+          "name": "Seattle to Los Angeles, strict: no safe plan (CSV has 8 CA stations)",
           "request": {
             "method": "POST",
             "header": [
@@ -504,7 +723,7 @@
             "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"start\": \"Seattle, WA\",\n  \"finish\": \"Los Angeles, CA\"\n}",
+              "raw": "{\n  \"start\": \"Seattle, WA\",\n  \"finish\": \"Los Angeles, CA\",\n  \"options\": {\n    \"strict\": true\n  }\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -518,10 +737,58 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"422 no_feasible_plan\", () => pm.response.to.have.status(422));",
-                  "pm.test(\"problem+json\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/problem+json\"));",
-                  "pm.test(\"stable code\", () => pm.expect(pm.response.json().code).to.eql(\"no_feasible_plan\"));",
-                  "pm.test(\"gaps listed\", () => pm.expect(pm.response.json().gaps).to.not.be.empty);"
+                  "const body = pm.response.json();",
+                  "pm.test(\"422 no_feasible_plan\", () => { pm.response.to.have.status(422); pm.expect(body.code).to.eql(\"no_feasible_plan\"); pm.expect(body.gaps).to.not.be.empty; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ambiguous bare city (Springfield)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/fuel-plans",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "fuel-plans"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"start\": \"Springfield\",\n  \"finish\": \"Chicago, IL\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"422 ambiguous with candidates\", () => { pm.response.to.have.status(422); pm.expect(body.code).to.eql(\"ambiguous_location\"); pm.expect(body.candidates.length).to.be.above(1); });"
                 ]
               }
             }

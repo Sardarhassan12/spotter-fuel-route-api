@@ -11,7 +11,7 @@ POST /api/v1/fuel-plans
 ```
 
 ```text
-2,028.7 mi · 5 stops · $486.94 at the pump · 1 routing call · ~400 ms cold, ~7 ms cached
+2,028.7 mi · 5 stops · $634.46 total fuel ($486.94 bought at stops) · 1 routing call · ~0.4-1.5 s cold, ~7 ms cached
 ```
 
 ## Contents
@@ -20,7 +20,7 @@ POST /api/v1/fuel-plans
 - [API](#api)
 - [How it works](#how-it-works)
 - [Design decisions](#design-decisions)
-- [Known data limits: why the West Coast returns 422](#known-data-limits-why-the-west-coast-returns-422)
+- [Known data limits: the West Coast and the Canadian border](#known-data-limits-the-west-coast-and-the-canadian-border)
 - [Security and privacy](#security-and-privacy)
 - [Testing and quality gates](#testing-and-quality-gates)
 - [Production next steps](#production-next-steps)
@@ -75,37 +75,48 @@ knows which vendor answered. `ROUTING_PROVIDER=ors|osrm` forces one.
 
 | Method and path | Purpose |
 |---|---|
-| `POST /api/v1/fuel-plans` | Plan a trip. Body: `start`, `finish` (each `"City, ST"` or `{"lat", "lng"}`) and optional `options.start_fuel_miles` (0 to 500, default a full tank) and `options.corridor_miles` (1 to 10, default 2). |
+| `POST /api/v1/fuel-plans` | Plan a trip. Body: `start`, `finish` (each `"City, ST"`, a bare city name or `{"lat", "lng"}`) and optional `options.start_fuel_miles` (0 to 500, default a full tank), `options.corridor_miles` (1 to 10, default 2) and `options.strict` (default `false`; `true` answers 422 at a coverage gap instead of estimating a stop). |
 | `GET /api/v1/fuel-plans/{plan_id}` | Fetch a recently computed plan (24 h cache). |
 | `GET /maps/{token}` | The route and stops on a Leaflet map. The plan response links to it as `map_url`. |
-| `GET /healthz`, `GET /readyz` | Liveness; readiness (503 until stations are imported). |
+| `GET`/`HEAD /healthz`, `/readyz` | Liveness; readiness (503 until stations are imported). |
 
 Locations accept `"Chicago, IL"`, `"Chicago IL"`, `"Chicago, Illinois"`,
-`"Chicago, IL 60601"` and `"Chicago, IL, USA"`, or coordinates.
+`"Chicago, IL 60601"`, `"Chicago, IL, USA"`, coordinates, or a bare `"Chicago"`. A bare
+name is taken when one state clearly owns it: the only match, or an incorporated city with
+at least 3x the land area of the next state's (the Census Gazetteer has no population).
+The response then sets `start.state_assumed` and warns `start_state_assumed`. Closer
+calls (`"Springfield"`, `"Kansas City"`) return `ambiguous_location` with `"City, ST"`
+candidates. A ZIP code on its own is not supported and says so.
 
 **Response (abridged, Dallas to Atlanta)**
 
 ```jsonc
 {
   "plan_id": "fp_4cf27c3bca44e721366455f4",
+  "start": {"label": "Dallas, TX", "state_assumed": false},
   "route": {
     "distance_miles": 778.5, "duration_hours": 14.07,
     "geometry": {"type": "LineString", "coordinates": [[-96.77, 32.79], "..."]},
-    "polyline": "}jcgE~ksmQ...", "bbox": [-96.77, 32.27, -84.42, 33.78]
+    "polyline": "}jcgE~ksmQ...", "bbox": [-96.77, 32.27, -84.42, 33.78],
+    "outside_usa_miles": 0.0, "via_points": []
   },
   "fuel_stops": [{
-    "sequence": 1,
+    "sequence": 1, "kind": "listed",
     "station": {"opis_id": 64558, "name": "MR FUEL #1203", "address": "I-20, EXIT 129",
                 "city": "Meridian", "state": "MS"},
     "mile_marker": 492.6, "distance_from_route_miles": 1.5,
     "price_per_gallon": "2.812", "gallons": "29.100", "cost": "81.84",
     "alternatives": [{"name": "TA MERIDIAN TRAVEL CENTER", "price_per_gallon": "2.912"}]
   }],
+  "coverage_gaps": [],
   "totals": {
-    "fuel_cost_usd": "81.84",          // money spent at the stops: the brief's "total cost"
-    "trip_fuel_cost_usd": "219.81",    // all 78.16 gallons the trip burns, at the price paid
-    "trip_fuel_price_basis": "average_paid",
-    "gallons_purchased": "29.100", "gallons_used": "78.160", "stops": 1
+    "total_fuel_cost_usd": "222.40",       // every gallon the trip burns (the brief's total)
+    "purchased_fuel_cost_usd": "81.84",    // what you pay at the stops
+    "start_tank": {"gallons": "50.000", "price_per_gallon": "2.864",
+                   "price_basis": "origin_station", "value_usd": "143.20"},
+    "end_tank": {"gallons": "0.940", "price_per_gallon": "2.812", "value_usd": "2.64"},
+    "gallons_used": "78.160", "gallons_purchased": "29.100", "stops": 1,
+    "estimated_fuel_cost_usd": "0.00", "includes_estimates": false
   },
   "map_url": "/maps/.eJxFzUEK...",
   "warnings": ["provider_fallback_osrm"],
@@ -114,8 +125,17 @@ Locations accept `"Chicago, IL"`, `"Chicago IL"`, `"Chicago, Illinois"`,
 }
 ```
 
-Money is a decimal string, never a float: each line is rounded to the cent and the total is
-the sum of the lines, so the numbers always add up.
+Money is a decimal string, never a float. Each stop is rounded to the cent and
+`purchased_fuel_cost_usd` is their sum; `total_fuel_cost_usd` is exactly
+`start_tank.value_usd + purchased_fuel_cost_usd - end_tank.value_usd`, so the numbers add up.
+
+**How the total is priced.** 1,000 miles at 10 mpg burns 100 gallons whoever paid for
+them, so the headline prices all of it. The starting tank (full unless
+`start_fuel_miles` says otherwise) is valued at the cheapest station within 25 route miles
+of the start, as if you had filled up there (`price_basis: origin_station`); failing
+that at the first stop's price, then the corridor median, then the file's median. Fuel left
+at the finish is the last fuel bought, so it is credited at the last stop's price.
+Responses are gzipped for clients that send `Accept-Encoding: gzip`.
 
 **Errors** are [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) `application/problem+json`
 with a stable `code` and the `request_id` that appears in the logs:
@@ -126,7 +146,8 @@ with a stable `code` and the `request_id` that appears in the logs:
 | 413 / 415 | `body_too_large` / `unsupported_media_type` | Over 16 KB; not JSON |
 | 422 | `validation_error` | Unknown field, bool or string where a number belongs, option out of range |
 | 422 | `location_not_found`, `ambiguous_location`, `location_outside_usa` | Cannot place the start or finish (ambiguous answers list up to 5 candidates) |
-| 422 | `no_feasible_plan` | The price file has no reachable station across some stretch; lists every gap with its mile range, plus the route and a map link |
+| 422 | `no_feasible_plan` | Only with `options.strict: true`: the price file has no reachable station across some stretch; lists every gap, the route, a map link and the warnings |
+| 422 | `route_leaves_usa` | The route still runs more than 10 miles through Canada or Mexico after one detour through a US waypoint |
 | 422 | `insufficient_start_fuel` | The starting fuel cannot reach the first station; names it |
 | 422 | `no_route`, `no_road_near_location`, `route_too_long` | The router cannot route it |
 | 401 | `invalid_api_key` | Only when `API_KEYS` is configured |
@@ -141,7 +162,7 @@ flowchart LR
   R[POST /fuel-plans] --> V[Strict serializer]
   V --> G[Geocode offline<br/>Census Gazetteer in SQLite]
   G --> C{Route cache}
-  C -- miss --> P[RoutingProvider<br/>ORS or OSRM: 1 call]
+  C -- miss --> P[RoutingProvider<br/>ORS or OSRM: 1 call,<br/>2 if it left the US]
   C -- hit --> K
   P --> K[Corridor search<br/>KD-tree over stations]
   K --> O[Safe DP optimiser<br/>1-mile fuel grid]
@@ -159,11 +180,15 @@ flowchart LR
    Alaska and Hawaii are rejected; Key West and Point Roberts are accepted).
 3. **Route with one call.** The route is simplified (about 2,600 points coast to coast)
    and cached by rounded endpoints, behind a single-flight lock and an upstream call
-   budget. A repeat or a different option on the same trip makes zero calls.
+   budget. A repeat or a different option on the same trip makes zero calls. If the route
+   spends more than 10 miles in Canada or Mexico (OSRM has no border avoidance), a second
+   call routes through a US waypoint (`engine/border.py`); that is the only case with two.
 4. **Find stations near the route** with a KD-tree on unit vectors. Each station is
    accepted within `corridor_miles` plus its own position uncertainty and gets a mile
    marker and a detour estimate. A station the route passes twice is two candidates.
 5. **Optimise** with a dynamic program over a 1-mile fuel grid (`engine/optimizer.py`).
+   Where a stretch has no reachable listed station, stand-in stops priced far above any
+   real price are added inside the gap, so the plan buys only the shortfall there.
 6. **Present**: Decimal money, per-stop alternatives, a GeoJSON line and an encoded
    polyline, and a signed `map_url`.
 
@@ -182,7 +207,7 @@ common/      Request ids, JSON logging, stage timers, health checks.
 config/      Settings split into base / dev / test / prod, all from the environment.
 ```
 
-The database is SQLite, normalised to BCNF: `state`, `place` (Gazetteer), `locality`,
+The database is SQLite, normalised to BCNF ([ERD](docs/db/erd.md)): `state`, `place` (Gazetteer), `locality`,
 `station`, `price_observation`, `import_batch` and `rejected_row`. Invariants live in the
 database as `CHECK` and partial `UNIQUE` constraints (price bounds, one current batch,
 reconciled row counts), not only in Python.
@@ -207,31 +232,39 @@ never offered as stops.
 key, so near-identical requests share a route. Plan ids are an HMAC of the resolved
 request, the price batch and the algorithm version, so a re-import never serves old prices.
 
-**Fail honestly.** When a stretch has no reachable station the API returns 422
-`no_feasible_plan` with the gaps, the route and the map, rather than widening the search
-until it finds a pump 25 miles away in another state.
+**Best effort, labelled.** When a stretch has no reachable listed station, the plan still
+comes back: the shortfall is bought at an `"kind": "estimated"` stop priced like the
+nearest listed station, the stretch is listed in `coverage_gaps` and drawn on the map,
+`totals.includes_estimates` is true and the warnings say `coverage_gaps_estimated`. It
+never widens the corridor to pretend a pump 25 miles away is on the road. Clients that
+would rather fail get the old 422 with `options.strict: true`.
 
-**Two cost figures.** With a full tank at the start, a 450-mile trip buys nothing, and
-`$0.00` looks like a bug. `fuel_cost_usd` is what you pay at the stops (the brief's total);
-`trip_fuel_cost_usd` prices all the fuel the trip burns and states its basis.
+**One headline cost.** `total_fuel_cost_usd` prices every gallon burned, so Chicago to
+Denver (1,003 miles, about 100 gallons) shows $301.68 rather than the $149.64 bought at
+the two stops; `purchased_fuel_cost_usd` keeps the pump spend for a driver who set off
+with a full tank.
 
 **Assumptions** (also returned in every response): 500-mile range, 10 mpg, a full tank at
 the start unless `start_fuel_miles` says otherwise, no reserve, the file's lowest price per
 station, and unknown fuel type and price date because the file has neither.
 
-## Known data limits: why the West Coast returns 422
+## Known data limits: the West Coast and the Canadian border
 
 The price file has only **8 stations in California**, all in the Imperial and Coachella
 valleys; the nearest to Los Angeles is 123 miles away. So:
 
-- Seattle to Los Angeles has an 877-mile stretch with no station: `422 no_feasible_plan`.
-- San Francisco to San Diego (500.9 miles) is infeasible by 0.9 miles on a full tank.
-- San Francisco to Los Angeles (381 miles) needs no stop, so it costs `$0.00` at the pump.
-- Chicago to Los Angeles works: the last stop is in Moapa, NV.
+- Los Angeles to Seattle has an 877-mile stretch with no listed station. The plan buys
+  38.1 gallons at one estimated stop near mile 475 and fills up for real at Halsey, OR,
+  with the gap and the estimate flagged; `options.strict: true` returns
+  `422 no_feasible_plan` instead.
+- San Francisco to Los Angeles (381 miles) needs no stop at all.
+- Chicago to Los Angeles works on listed stations only: the last stop is in Moapa, NV.
 
-This is the data, not the algorithm; the response says exactly which miles are uncovered.
-OSRM also has no border avoidance, so Detroit to Buffalo is routed through Ontario; the
-plan still stands and carries a `route_outside_usa` warning.
+OSRM has no border avoidance, so Detroit to Buffalo, and any route that follows it, is
+first routed through Ontario. The planner spots more than 10 miles in Canada or Mexico
+(Natural Earth outlines, so bridges over US water do not count) and routes once more
+through a US waypoint south of Lake Erie: `meta.routing_api_calls: 2`, the waypoint in
+`route.via_points` and a `route_rerouted_inside_usa` warning.
 
 ## Security and privacy
 
@@ -249,6 +282,8 @@ user data.
 - **Object access (API1):** plan ids are 96-bit HMACs and map links are signed and expire
   after 7 days, so neither can be enumerated or forged. An optional `X-API-Key`
   (`API_KEYS`, constant-time compare) closes the demo.
+- **Compression:** JSON is gzipped. BREACH needs a secret reflected next to attacker
+  input in one compressed body; there are no cookies, sessions or CSRF tokens here.
 - **Map page:** a nonce-based CSP, `textContent` for every station string (Leaflet popups
   would otherwise render markup), `Referrer-Policy`, `X-Content-Type-Options`, no inline
   handlers; Leaflet 1.9.4 is vendored rather than loaded from a CDN.
@@ -299,7 +334,8 @@ CI (`.github/workflows/ci.yml`) runs lint, strict typing, tests with a coverage 
 - `data/raw/fuel-prices-for-be-assessment.csv` is OPIS price data supplied by Spotter for
   this assessment. It is not redistributable, which is why this repository is private.
 - Census Gazetteer files and the 1:5M cartographic boundary are US government works in the
-  public domain.
+  public domain. The Canada and Mexico outline (`neighbours_50m.geojson`) is cut from
+  Natural Earth 1:50M admin-0 countries, also public domain.
 - Route geometry is © OpenStreetMap contributors (ODbL), via OpenRouteService or OSRM; map
   tiles come from tile.openstreetmap.org under its usage policy, with attribution on the
   page. Nominatim answers in the cache are likewise ODbL.

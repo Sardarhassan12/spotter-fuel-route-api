@@ -52,3 +52,31 @@ def test_stage_timer_accumulates_and_formats():
         pass
     assert set(timer.timings_ms) == {"route"}
     assert timer.server_timing_header().startswith("route;dur=")
+
+
+@pytest.mark.parametrize("path", ["/healthz", "/readyz"])
+def test_probes_answer_head(path, db):
+    response = Client().head(path)
+    assert response.status_code in (200, 503)
+    assert response.headers["Content-Type"] == "application/json"
+
+
+def test_json_formatter_drops_django_socket_and_local_time():
+    record = logging.makeLogRecord(
+        {
+            "name": "django.server",
+            "msg": '"GET /healthz HTTP/1.1" 200 16',
+            "request": "<socket.socket fd=40, laddr=('127.0.0.1', 8000)>",
+            "server_time": "08/Dec/2026 05:41:24",
+            "status_code": 200,
+        }
+    )
+    payload = json.loads(JsonFormatter().format(record))
+    assert "request" not in payload and "server_time" not in payload
+    assert payload["status_code"] == 200
+
+
+def test_small_bodies_are_not_gzipped(db):
+    # GZipMiddleware skips bodies under 200 bytes; plans are covered in the integration suite.
+    response = Client().get("/healthz", headers={"accept-encoding": "gzip"})
+    assert response.get("Content-Encoding") is None

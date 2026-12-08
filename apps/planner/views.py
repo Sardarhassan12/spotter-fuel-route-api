@@ -43,10 +43,11 @@ def route_map(request: HttpRequest, token: str) -> HttpResponse:
 def _plan_context(body: dict[str, Any]) -> dict[str, Any]:
     return {
         "stops": body["fuel_stops"],
-        "gaps": [],
+        "gaps": body["coverage_gaps"],
+        "includes_estimates": body["totals"]["includes_estimates"],
         "distance_miles": body["route"]["distance_miles"],
-        "fuel_cost": body["totals"]["fuel_cost_usd"],
-        "trip_fuel_cost": body["totals"]["trip_fuel_cost_usd"],
+        "total_fuel_cost": body["totals"]["total_fuel_cost_usd"],
+        "purchased_fuel_cost": body["totals"]["purchased_fuel_cost_usd"],
         "attribution": body["attribution"],
         "coordinates": body["route"]["geometry"]["coordinates"],
     }
@@ -70,21 +71,7 @@ def _page(
         "start": trip.start.label,
         "finish": trip.finish.label,
         "route": context.pop("coordinates"),
-        "stops": [
-            {
-                "sequence": stop["sequence"],
-                "lat": stop["map_point"]["lat"],
-                "lng": stop["map_point"]["lng"],
-                "name": stop["station"]["name"],
-                "place": f"{stop['station']['city']}, {stop['station']['state']}",
-                "mile": stop["mile_marker"],
-                "distance": stop["distance_from_route_miles"],
-                "gallons": stop["gallons"],
-                "price": stop["price_per_gallon"],
-                "cost": stop["cost"],
-            }
-            for stop in stops
-        ],
+        "stops": [_map_stop(stop) for stop in stops],
         "gaps": context["gaps"],
     }
     response = render(
@@ -100,6 +87,34 @@ def _page(
     )
     response["Cache-Control"] = "private, no-store"
     return response
+
+
+def _map_stop(stop: dict[str, Any]) -> dict[str, Any]:
+    common = {
+        "sequence": stop["sequence"],
+        "lat": stop["map_point"]["lat"],
+        "lng": stop["map_point"]["lng"],
+        "mile": stop["mile_marker"],
+        "gallons": stop["gallons"],
+        "price": stop["price_per_gallon"],
+        "cost": stop["cost"],
+    }
+    if stop["kind"] == "estimated":
+        nearest = stop["nearest_listed_station"]
+        return {
+            **common,
+            "estimated": True,
+            "name": "Unlisted station (estimate)",
+            "place": f"priced like {nearest['name']}, {nearest['city']}, {nearest['state']}",
+            "distance": 0,
+        }
+    return {
+        **common,
+        "estimated": False,
+        "name": stop["station"]["name"],
+        "place": f"{stop['station']['city']}, {stop['station']['state']}",
+        "distance": stop["distance_from_route_miles"],
+    }
 
 
 def _error(request: HttpRequest, problem: errors.Problem) -> HttpResponse:

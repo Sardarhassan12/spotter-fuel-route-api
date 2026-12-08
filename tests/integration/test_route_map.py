@@ -66,12 +66,26 @@ def test_map_recomputes_after_the_plan_cache_is_gone(client, corridor, provider)
     assert client.get(map_url).status_code == 200
 
 
-def test_infeasible_trip_still_draws_the_route_and_gaps(client, corridor, provider, settings):
+def test_strict_infeasible_trip_still_draws_the_route_and_gaps(
+    client, corridor, provider, settings
+):
+    settings.FUEL = {**settings.FUEL, "MAX_RANGE_MILES": 40, "DEFAULT_START_FUEL_MILES": 40}
+    trip = {"start": "Westend, KS", "finish": "Eastend, KS", "options": {"strict": True}}
+    body = plan(client, trip).json()
+    response = client.get(body["map_url"])
+    assert response.status_code == 422
+    assert "No listed station reachable between mile" in response.content.decode()
+
+
+def test_best_effort_map_shows_gaps_and_estimated_stops(client, corridor, provider, settings):
     settings.FUEL = {**settings.FUEL, "MAX_RANGE_MILES": 40, "DEFAULT_START_FUEL_MILES": 40}
     body = plan(client, {"start": "Westend, KS", "finish": "Eastend, KS"}).json()
     response = client.get(body["map_url"])
-    assert response.status_code == 422
-    assert "No reachable station between mile" in response.content.decode()
+    page = response.content.decode()
+    assert response.status_code == 200
+    assert "No listed station reachable between mile" in page
+    assert "Unlisted station (estimate)" in page
+    assert '"estimated": true' in page
 
 
 def test_tampered_and_expired_links(client, corridor, provider, settings):

@@ -10,9 +10,9 @@ from engine.corridor import build_route_line, find_hits
 from engine.domain import StopOption, VehicleProfile
 from engine.errors import InsufficientStartFuel, NoFeasiblePlan
 from engine.geo import unit_vectors
-from engine.greedy import greedy_plan
 from engine.money import to_cents
 from engine.optimizer import plan_fuel_stops
+from tests.support.greedy import greedy_plan
 
 pytestmark = pytest.mark.adversarial
 

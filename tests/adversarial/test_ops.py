@@ -11,7 +11,7 @@ from django.core.cache import cache
 from django.core.management import call_command
 from django.db import connection
 
-from apps.planner.route_cache import cached_route, route_key
+from apps.planner.route_cache import FetchedRoute, cached_route, route_key
 from providers.ports import LatLng, Route
 
 pytestmark = pytest.mark.adversarial
@@ -27,8 +27,8 @@ CONFIG = {
 }
 
 
-def _route() -> Route:
-    return Route(np.array([38.5, 38.5]), np.array([-100.0, -94.7]), 287.0, 4.5)
+def _route() -> FetchedRoute:
+    return FetchedRoute(Route(np.array([38.5, 38.5]), np.array([-100.0, -94.7]), 287.0, 4.5))
 
 
 def test_ops1_prod_refuses_a_per_process_cache_with_several_workers():

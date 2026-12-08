@@ -4,6 +4,8 @@ The demo has no SLA and asks for light use, so it is a fallback for development 
 review, flagged in every response, not a production dependency.
 """
 
+from collections.abc import Sequence
+
 import httpx
 
 from providers.errors import (
@@ -25,8 +27,9 @@ class OsrmProvider:
         self._base_url = base_url.rstrip("/")
         self._snap_radius_m = snap_radius_m
 
-    def route(self, start: LatLng, finish: LatLng) -> Route:
-        coordinates = f"{start.lng},{start.lat};{finish.lng},{finish.lat}"
+    def route(self, start: LatLng, finish: LatLng, via: Sequence[LatLng] = ()) -> Route:
+        points = [start, *via, finish]
+        coordinates = ";".join(f"{p.lng},{p.lat}" for p in points)
         try:
             response = self._client.get(
                 f"{self._base_url}/route/v1/driving/{coordinates}",
@@ -34,7 +37,7 @@ class OsrmProvider:
                     "overview": "full",
                     "geometries": "geojson",
                     "steps": "false",
-                    "radiuses": f"{self._snap_radius_m};{self._snap_radius_m}",
+                    "radiuses": ";".join([str(self._snap_radius_m)] * len(points)),
                 },
             )
         except httpx.TimeoutException as exc:

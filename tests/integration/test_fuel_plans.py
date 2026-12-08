@@ -7,6 +7,7 @@ from rest_framework.test import APIClient
 from apps.planner.api.throttles import PlanThrottle
 from apps.stations.models import ImportBatch
 from providers import errors as provider_errors
+from tests.support.planner import WEST, add_place, add_station
 
 URL = "/api/v1/fuel-plans"
 TRIP = {"start": "Westend, KS", "finish": "Eastend, Kansas"}
@@ -29,8 +30,12 @@ def test_full_tank_needs_no_stop(client, corridor, provider):
     body = response.json()
     assert response.status_code == 200
     assert body["fuel_stops"] == []
-    assert body["totals"]["fuel_cost_usd"] == "0.00"
-    assert body["totals"]["trip_fuel_price_basis"] == "corridor_median"
+    totals = body["totals"]
+    assert totals["purchased_fuel_cost_usd"] == "0.00"
+    # No stop, but the trip still burns fuel: the headline prices every gallon of it.
+    assert totals["start_tank"]["price_basis"] == "corridor_median"
+    burned = Decimal(totals["gallons_used"]) * Decimal(totals["start_tank"]["price_per_gallon"])
+    assert abs(Decimal(totals["total_fuel_cost_usd"]) - burned) <= Decimal("0.02")
     assert 280 < body["route"]["distance_miles"] < 295
     assert "Server-Timing" in response.headers
 
@@ -40,7 +45,17 @@ def test_low_start_fuel_buys_at_the_cheapest_reachable_stations(client, corridor
     stops = body["fuel_stops"]
     assert stops[0]["station"]["opis_id"] == 102
     assert 103 in [s["station"]["opis_id"] for s in stops]
-    assert sum(Decimal(s["cost"]) for s in stops) == Decimal(body["totals"]["fuel_cost_usd"])
+    totals = body["totals"]
+    assert sum(Decimal(s["cost"]) for s in stops) == Decimal(totals["purchased_fuel_cost_usd"])
+    assert Decimal(totals["total_fuel_cost_usd"]) == (
+        Decimal(totals["start_tank"]["value_usd"])
+        + Decimal(totals["purchased_fuel_cost_usd"])
+        - Decimal(totals["end_tank"]["value_usd"])
+    )
+    assert totals["start_tank"]["gallons"] == "10.000"
+    # Alpha is 27 miles from the start, outside the origin window.
+    assert totals["start_tank"]["price_basis"] == "first_stop"
+    assert totals["start_tank"]["price_per_gallon"] == stops[0]["price_per_gallon"]
     for stop in stops:
         expected = Decimal(stop["gallons"]) * Decimal(stop["price_per_gallon"])
         assert abs(Decimal(stop["cost"]) - expected) <= Decimal("0.01")
@@ -90,15 +105,47 @@ def test_zero_start_fuel_names_the_first_station(client, corridor, provider):
     assert body["first_station"]["opis_id"] == 101
 
 
-def test_gap_returns_every_stretch_with_route_and_map(client, corridor, provider, settings):
+def test_strict_gap_returns_every_stretch_with_route_and_map(client, corridor, provider, settings):
     settings.FUEL = {**settings.FUEL, "MAX_RANGE_MILES": 40, "DEFAULT_START_FUEL_MILES": 40}
-    response = post(client, TRIP)
+    response = post(client, {**TRIP, "options": {"strict": True}})
     body = response.json()
     assert response.status_code == 422
     assert body["code"] == "no_feasible_plan"
     assert body["gaps"]
     assert body["route"]["geometry"]["type"] == "LineString"
     assert body["map_url"].startswith("/maps/")
+
+
+def test_gaps_by_default_give_a_best_effort_plan_that_says_so(client, corridor, provider, settings):
+    settings.FUEL = {**settings.FUEL, "MAX_RANGE_MILES": 40, "DEFAULT_START_FUEL_MILES": 40}
+    response = post(client, TRIP)
+    body = response.json()
+    assert response.status_code == 200
+    assert body["coverage_gaps"]
+    assert "coverage_gaps_estimated" in body["warnings"]
+    kinds = {stop["kind"] for stop in body["fuel_stops"]}
+    assert kinds == {"listed", "estimated"}
+    assert [s["sequence"] for s in body["fuel_stops"]] == list(
+        range(1, len(body["fuel_stops"]) + 1)
+    )
+    miles = [s["mile_marker"] for s in body["fuel_stops"]]
+    assert miles == sorted(miles)
+    for stop in body["fuel_stops"]:
+        if stop["kind"] == "estimated":
+            assert stop["price_basis"] == "nearest_listed_station"
+            assert stop["nearest_listed_station"]["opis_id"]
+    totals = body["totals"]
+    assert totals["includes_estimates"] is True
+    estimated = sum(Decimal(s["cost"]) for s in body["fuel_stops"] if s["kind"] == "estimated")
+    assert Decimal(totals["estimated_fuel_cost_usd"]) == estimated
+    assert Decimal(totals["purchased_fuel_cost_usd"]) == sum(
+        Decimal(s["cost"]) for s in body["fuel_stops"]
+    )
+
+
+def test_strict_must_be_a_json_boolean(client, corridor, provider):
+    body = post(client, {**TRIP, "options": {"strict": "yes"}}).json()
+    assert body["code"] == "validation_error"
 
 
 @pytest.mark.parametrize(
@@ -243,3 +290,68 @@ def test_new_batch_changes_the_plan_id(client, corridor, provider):
 
     index.reset_index()
     assert post(client, TRIP).json()["plan_id"] != first
+
+
+def test_total_cost_prices_the_starting_tank_at_the_origin_station(client, corridor, provider):
+    add_station(corridor, 199, "Origin", WEST + 0.05, "3.500")
+    body = post(client, TRIP).json()
+    totals = body["totals"]
+    assert totals["start_tank"] == {
+        "gallons": "50.000",
+        "price_per_gallon": "3.500",
+        "price_basis": "origin_station",
+        "value_usd": "175.00",
+    }
+    used = Decimal(totals["gallons_used"])
+    assert Decimal(totals["end_tank"]["gallons"]) == Decimal("50.000") - used
+    assert Decimal(totals["total_fuel_cost_usd"]) == pytest.approx(
+        used * Decimal("3.5"), abs=Decimal("0.02")
+    )
+    assert Decimal(totals["total_fuel_cost_usd"]) > Decimal(totals["purchased_fuel_cost_usd"])
+
+
+def test_total_cost_credits_fuel_left_at_the_finish(client, corridor, provider):
+    body = post(client, {**TRIP, "options": {"start_fuel_miles": 30}}).json()
+    totals = body["totals"]
+    bought, used = Decimal(totals["gallons_purchased"]), Decimal(totals["gallons_used"])
+    left = Decimal(totals["end_tank"]["gallons"])
+    assert left == Decimal("3.000") + bought - used
+    assert totals["end_tank"]["price_per_gallon"] == body["fuel_stops"][-1]["price_per_gallon"]
+
+
+def test_plans_are_gzipped_for_clients_that_accept_it(client, corridor, provider):
+    plain = post(client, TRIP)
+    zipped = post(client, TRIP, HTTP_ACCEPT_ENCODING="gzip")
+    assert zipped.headers["Content-Encoding"] == "gzip"
+    assert "Accept-Encoding" in zipped.headers["Vary"]
+    assert len(zipped.content) < len(plain.content)
+
+
+def test_bare_city_name_in_one_state_needs_no_state(client, corridor, provider):
+    body = post(client, {"start": "Westend", "finish": "Eastend, KS"}).json()
+    assert body["start"] == {"label": "Westend, KS", "state_assumed": False}
+    assert "start_state_assumed" not in body["warnings"]
+
+
+def test_bare_city_name_takes_the_dominant_state_and_says_so(client, corridor, provider):
+    add_place("4800001", "Westend", -97.0, lat=31.0, state="TX", aland=0.5)
+    body = post(client, {"start": "westend", "finish": "Eastend, KS"}).json()
+    assert body["start"] == {"label": "Westend, KS", "state_assumed": True}
+    assert "start_state_assumed" in body["warnings"]
+
+
+def test_bare_city_name_shared_by_similar_cities_lists_candidates(client, corridor, provider):
+    add_place("4800001", "Westend", -97.0, lat=31.0, state="TX", aland=2.5)
+    response = post(client, {"start": "Westend", "finish": "Eastend, KS"})
+    body = response.json()
+    assert response.status_code == 422
+    assert body["code"] == "ambiguous_location"
+    assert [c["name"] for c in body["candidates"]] == ["Westend, KS", "Westend, TX"]
+    assert '"Westend, KS"' in body["detail"]
+
+
+@pytest.mark.parametrize("value", ["66044", "66044-1234"])
+def test_zip_code_alone_gets_a_specific_message(client, corridor, provider, value):
+    body = post(client, {"start": value, "finish": "Eastend, KS"}).json()
+    assert body["code"] == "location_not_found"
+    assert "ZIP code" in body["detail"]
