@@ -285,3 +285,11 @@ def test_total_cost_credits_fuel_left_at_the_finish(client, corridor, provider):
     left = Decimal(totals["end_tank"]["gallons"])
     assert left == Decimal("3.000") + bought - used
     assert totals["end_tank"]["price_per_gallon"] == body["fuel_stops"][-1]["price_per_gallon"]
+
+
+def test_plans_are_gzipped_for_clients_that_accept_it(client, corridor, provider):
+    plain = post(client, TRIP)
+    zipped = post(client, TRIP, HTTP_ACCEPT_ENCODING="gzip")
+    assert zipped.headers["Content-Encoding"] == "gzip"
+    assert "Accept-Encoding" in zipped.headers["Vary"]
+    assert len(zipped.content) < len(plain.content)

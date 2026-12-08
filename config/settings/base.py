@@ -29,7 +29,12 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    # WhiteNoise answers static files itself, already compressed, before GZip runs.
     "whitenoise.middleware.WhiteNoiseMiddleware",
+    # Plans are 20 to 80 KB of JSON (mostly route geometry) and shrink about 4x. BREACH
+    # needs a secret reflected beside attacker input; there are no cookies, CSRF tokens
+    # or sessions here, so compressing these responses leaks nothing.
+    "django.middleware.gzip.GZipMiddleware",
     "common.middleware.RequestIdMiddleware",
     "django.middleware.csp.ContentSecurityPolicyMiddleware",
     "django.middleware.common.CommonMiddleware",
